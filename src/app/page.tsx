@@ -313,10 +313,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="sister-company container" data-reveal>
-        <div>{label("Our sister company")}<h2>Growing alongside<br/><em>Valley Seeds.</em></h2></div>
-        <div><p>A shared connection to Zimbabwean agriculture. Discover our sister company and its work in seed.</p><a className="arrow-link" href="https://www.valleyseeds.co.zw/" target="_blank" rel="noreferrer">Visit Valley Seeds <ArrowUpRight size={18}/></a></div>
-      </section>
       <PartnershipCTA />
     </>
   );

@@ -7,7 +7,6 @@ The homepage now opens with the client-provided Dande wheat photograph and a lig
 - Ayanda's WhatsApp conversation on 29–30 December: replacement logo, crop identifications, homepage wording, directors withheld, and feedback praising the audience section. The existing approved ribbon already matches the supplied logo PDF and remains unchanged.
 - Client-provided product brochure: ZD 651, ZD 621, ZD 509, ZS265, Bimha, NUA45, Gloria, Dande, Okashana, Macia, Njiva, CBC2, IT 18 and Peredovik. Maturity and yield figures are transcribed from their visual columns. Yield potential is explicitly qualified rather than guaranteed. Katambora comes from Ayanda's crop identification and has no invented specifications.
 - Brochure regional contacts are mapped from the visual column headings, not extracted text order. Blessing Hatidane is the general sales contact. No managing director identity or contact is added.
-- User explicitly identifies Valley Seeds as the sister company; linked to https://www.valleyseeds.co.zw/ without importing unverified operational claims.
 - Original photographs remain in the user's Downloads. Optimized WebP derivatives: field-wheat from the 22:05:07 wheat JPEG, field-rhodes from A25A4F7B, field-soya from WhatsApp 22:08:52 (1), and field-harvest from WhatsApp 22:08:52. No uploaded document or private chat transcript is published.
 
 ## Experience

@@ -225,7 +225,6 @@ export function Footer() {
           <Link href="/partnerships">Partnerships</Link>
           <Link href="/resources">Farmer resources</Link>
           <Link href="/resources/product-guide">Variety guide</Link>
-          <a href="https://www.valleyseeds.co.zw/" target="_blank" rel="noreferrer">Valley Seeds · Sister company</a>
           <Link href="/insights">Insights & news</Link>
         </div>
         <div className="footer-address">
