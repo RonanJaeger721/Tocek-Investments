@@ -50,7 +50,7 @@ export const crops: Crop[] = [
     name: "Maize",
     group: "Cereals",
     botanical: "Zea mays",
-    image: "hero",
+    image: "variety-zs265",
     description:
       "Four white maize hybrids, from the earlier ZD 651 to the widely adapted ZS265.",
     source: "Company profile 2024; Zimbabwe Seed Association",
@@ -90,7 +90,7 @@ export const crops: Crop[] = [
     name: "Sunflower",
     group: "Oilseeds",
     botanical: "Helianthus annuus",
-    image: "sunflower",
+    image: "variety-peredovik",
     description:
       "Peredovik, a black-seeded sunflower with nodding heads and a published 110 days to maturity.",
     source: "Zimbabwe Seed Association member directory",
@@ -100,7 +100,7 @@ export const crops: Crop[] = [
     name: "Pearl millet",
     group: "Cereals",
     botanical: "Cenchrus americanus",
-    image: "millet",
+    image: "variety-okashana",
     description:
       "Okashana is a short, early maturing pearl millet with light grey grain and good drought tolerance.",
     source: "Company profile 2024",
@@ -110,7 +110,7 @@ export const crops: Crop[] = [
     name: "Groundnuts",
     group: "Legumes",
     botanical: "Arachis hypogaea",
-    image: "groundnuts",
+    image: "variety-njiva",
     description:
       "Njiva is a short-duration groundnut with two-seeded pods and drought stress tolerance.",
     source: "Company profile 2024",
@@ -120,7 +120,7 @@ export const crops: Crop[] = [
     name: "Cowpeas",
     group: "Legumes",
     botanical: "Vigna unguiculata",
-    image: "cowpeas",
+    image: "variety-cbc2",
     description:
       "Two early cowpeas: the very drought tolerant CBC2 and the upright, semi-bushy IT 18.",
     source: "Company profile 2024",
@@ -166,8 +166,10 @@ export type Variety = {
   traits?: string[];
   /** Published days to physiological maturity, used by the season planner. */
   days?: { min: number; max: number; where?: string }[];
-  /** Only set when the client has identified a photograph of this variety. */
+  /** A photograph of this variety, from the client or their brochure. */
   photo?: string;
+  /** A second photograph of the crop in the field. */
+  field?: string;
 };
 export const varieties: Variety[] = [
   {
@@ -187,7 +189,8 @@ export const varieties: Variety[] = [
         "min": 120,
         "max": 125
       }
-    ]
+    ],
+    "photo": "variety-zd651"
   },
   {
     "slug": "zd621",
@@ -206,7 +209,8 @@ export const varieties: Variety[] = [
         "min": 125,
         "max": 130
       }
-    ]
+    ],
+    "photo": "variety-zd621"
   },
   {
     "slug": "zd509",
@@ -229,7 +233,8 @@ export const varieties: Variety[] = [
         "min": 130,
         "max": 135
       }
-    ]
+    ],
+    "photo": "variety-zd509"
   },
   {
     "slug": "zs265",
@@ -245,7 +250,7 @@ export const varieties: Variety[] = [
       "Excellent tolerance to MSV and GLS",
       "Excellent standability at up to 60,000 plants per hectare"
     ],
-    "photo": "field-maize",
+    "photo": "variety-zs265",
     "days": [
       {
         "min": 130,
@@ -273,7 +278,9 @@ export const varieties: Variety[] = [
         "min": 120,
         "max": 125
       }
-    ]
+    ],
+    "photo": "variety-bimha",
+    "field": "field-soya-pods"
   },
   {
     "slug": "nua45",
@@ -296,11 +303,12 @@ export const varieties: Variety[] = [
         "min": 90,
         "max": 95
       }
-    ]
+    ],
+    "photo": "variety-nua45"
   },
   {
     "slug": "gloria",
-    "photo": "field-gloria",
+    "photo": "variety-gloria",
     "name": "Gloria",
     "crop": "sugar-beans",
     "description": "Early maturing, semi-determinate bushy bean variety.",
@@ -320,7 +328,8 @@ export const varieties: Variety[] = [
         "min": 93,
         "max": 93
       }
-    ]
+    ],
+    "field": "field-gloria"
   },
   {
     "slug": "dande",
@@ -350,7 +359,8 @@ export const varieties: Variety[] = [
         "max": 108,
         "where": "lowveld"
       }
-    ]
+    ],
+    "field": "field-harvest"
   },
   {
     "slug": "okashana",
@@ -372,7 +382,8 @@ export const varieties: Variety[] = [
         "min": 85,
         "max": 90
       }
-    ]
+    ],
+    "photo": "variety-okashana"
   },
   {
     "slug": "macia",
@@ -389,13 +400,14 @@ export const varieties: Variety[] = [
       "Moderately tolerant to aphids and common leaf diseases",
       "Excellent milling qualities"
     ],
-    "photo": "field-sorghum",
+    "photo": "variety-macia",
     "days": [
       {
         "min": 115,
         "max": 120
       }
-    ]
+    ],
+    "field": "field-sorghum"
   },
   {
     "slug": "njiva",
@@ -416,7 +428,8 @@ export const varieties: Variety[] = [
         "min": 120,
         "max": 130
       }
-    ]
+    ],
+    "photo": "variety-njiva"
   },
   {
     "slug": "cbc2",
@@ -438,7 +451,8 @@ export const varieties: Variety[] = [
         "min": 75,
         "max": 85
       }
-    ]
+    ],
+    "photo": "variety-cbc2"
   },
   {
     "slug": "it18",
@@ -458,7 +472,8 @@ export const varieties: Variety[] = [
         "min": 88,
         "max": 88
       }
-    ]
+    ],
+    "photo": "variety-it18"
   },
   {
     "slug": "peredovik",
@@ -481,7 +496,8 @@ export const varieties: Variety[] = [
         "min": 110,
         "max": 110
       }
-    ]
+    ],
+    "photo": "variety-peredovik"
   },
   {
     "slug": "katambora",
@@ -559,7 +575,7 @@ export const resourceItems = [
     category: "Seed selection",
     summary:
       "The questions to take into a variety discussion, from maturity information to local suitability.",
-    image: "field-pods",
+    image: "field-soya-pods",
     body: [
       "A variety name is the starting point of a discussion. Request the current, official technical sheet for the exact product you are considering.",
       "Ask the team which published characteristics apply to your production context. Maturity, regional suitability and disease tolerance should be checked against the official product information.",

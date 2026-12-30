@@ -249,7 +249,10 @@ export function LivingField() {
               className={live && !paused ? "is-running" : ""}
               onClick={() => choose(i)}
             >
-              <span style={{ animationDuration: `${HOLD}ms` }} />
+              <Image src={cropSrc(s.image)} alt="" width={64} height={64} />
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" pathLength="1" style={{ animationDuration: `${HOLD}ms` }} />
+              </svg>
             </button>
           ))}
           {live && (

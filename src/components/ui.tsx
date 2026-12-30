@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { Curve } from "./ribbon";
 
 export function ArrowLink({
   href,
@@ -59,6 +60,7 @@ export function cropSrc(name: string) {
 }
 /** Honest descriptions: client photographs are named, stock and drawings are not. */
 export function photoAlt(name: string, subject: string) {
+  if (name.startsWith("variety-")) return `${subject}, from the Zadzamatura brochure`;
   if (name.startsWith("field-")) return `${subject}, photographed by Tocek`;
   return `${subject}, ${illustrated.includes(name) ? "botanical illustration" : "illustrative crop photography"}`;
 }
@@ -105,7 +107,9 @@ export function PageHero({
   italic,
   description,
   image = "field-gloria",
+  portrait = false,
 }: {
+  portrait?: boolean;
   kicker: string;
   title: string;
   italic?: string;
@@ -113,7 +117,7 @@ export function PageHero({
   image?: string;
 }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${portrait ? "is-portrait" : ""}`}>
       <Photo
         name={image}
         alt={
@@ -135,15 +139,14 @@ export function PageHero({
         </h1>
         <p>{description}</p>
       </div>
-      <span className="image-caption">
-        {image.startsWith("field-") ? "FROM THE FIELD · TOCEK PHOTOGRAPHY" : "AGRICULTURAL PERSPECTIVES · ILLUSTRATIVE IMAGERY"}
-      </span>
+      <Curve fill="var(--ivory)" />
     </section>
   );
 }
 export function PartnershipCTA() {
   return (
     <section className="partnership-cta">
+      <Curve fill="var(--ivory)" at="top" mirror />
       <div className="container">
         <div>
           {label("The next chapter")}

@@ -4,11 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { company, nav } from "@/lib/content";
+import { Curve } from "./ribbon";
 
 export function Wordmark() {
   return (
     <span className="wordmark wordmark-zadzamatura">
-      <img className="official-brand-logo" src="/images/zadzamatura-approved-ribbon.png" width="185" height="60" alt="Zadzamatura" />
+      <img className="official-brand-logo" src="/images/zadzamatura-ribbon-clear.png" width="1041" height="327" alt="Zadzamatura" />
       <span className="corporate-endorsement">BY TOCEK INVESTMENTS</span>
     </span>
   );
@@ -192,25 +193,12 @@ export function Navigation() {
 export function Footer() {
   return (
     <footer>
+      <Curve fill="var(--cta)" at="top" />
       <div className="container footer-main">
         <div className="footer-brand">
           <Link href="/" aria-label="Home">
-            <Wordmark />
+            <img src="/images/zadzamatura-lockup-reversed.png" width="1041" height="911" loading="lazy" alt="Zadzamatura, The Winning Seed and Chemicals, Tocek Seeds" />
           </Link>
-          <p>
-            Growing possibilities.
-            <br />
-            Beyond borders.
-          </p>
-          <span className="agri-brand">
-            The agricultural brand of Tocek Investments{" "}
-            <img
-              src="/images/zadzamatura-approved-logo.png"
-              width="240"
-              height="145"
-              alt="Zadzamatura"
-            />
-          </span>
         </div>
         <div>
           <h3>Discover</h3>

@@ -1,9 +1,12 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone, MapPin, Search } from "lucide-react";
+import { ArrowUpRight, Phone, Search } from "lucide-react";
 import { crops, varieties } from "@/lib/content";
-import { Photo, label } from "./ui";
+import { mapViewBox, pins, provinces } from "@/lib/zimbabwe";
+import { Curve } from "./ribbon";
+import { cropSrc, label } from "./ui";
 
 export function VarietyGuide() {
   const [selected, setSelected] = useState("maize");
@@ -16,7 +19,7 @@ export function VarietyGuide() {
       <div className="guide-rail" role="group" aria-label="Choose a crop">{crops.filter(c => varieties.some(v => v.crop === c.slug)).map(c => <button key={c.slug} aria-pressed={selected === c.slug} onClick={() => {setSelected(c.slug);setQuery("");}}>{c.name}<ArrowUpRight size={16}/></button>)}</div>
       <div className="guide-content">
         <div className="guide-crop-head"><div><span className="eyebrow">{crop.group} / {crop.botanical}</span><h3>{crop.name}</h3></div><label className="searchbox"><Search size={17}/><span className="sr-only">Search within selected crop</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a variety"/></label></div>
-        <div aria-live="polite" className="guide-results">{matches.length ? matches.map(v => <article className="guide-variety" key={v.slug}><div><span className="eyebrow">ZADZAMATURA / {crop.name}</span><h4>{v.name}</h4><p>{v.description}</p></div><dl>{v.maturity && <div><dt>Physiological maturity</dt><dd>{v.maturity}</dd></div>}{v.yieldPotential && <div><dt>Published yield potential</dt><dd>{v.yieldPotential}</dd></div>}{v.seedRate && <div><dt>Published seed rate</dt><dd>{v.seedRate}</dd></div>}{v.regions && <div><dt>Recommended for</dt><dd>{v.regions}</dd></div>}</dl>{v.traits && <ul className="guide-traits">{v.traits.map(t => <li key={t}>{t}</li>)}</ul>}<Link className="arrow-link" href={`/seeds/${v.crop}/${v.slug}`}>Explore {v.name}<ArrowUpRight size={17}/></Link></article>) : <p>No matching variety. Try another name or choose a different crop.</p>}</div>
+        <div aria-live="polite" className="guide-results">{matches.length ? matches.map(v => <article className={`guide-variety ${v.photo ? "has-photo" : ""}`} key={v.slug}>{v.photo && <Image className="guide-photo" src={cropSrc(v.photo)} alt={`${v.name} ${crop.name.toLowerCase()}`} width={150} height={190}/>}<div><span className="eyebrow">ZADZAMATURA / {crop.name}</span><h4>{v.name}</h4><p>{v.description}</p></div><dl>{v.maturity && <div><dt>Physiological maturity</dt><dd>{v.maturity}</dd></div>}{v.yieldPotential && <div><dt>Published yield potential</dt><dd>{v.yieldPotential}</dd></div>}{v.seedRate && <div><dt>Published seed rate</dt><dd>{v.seedRate}</dd></div>}{v.regions && <div><dt>Recommended for</dt><dd>{v.regions}</dd></div>}</dl>{v.traits && <ul className="guide-traits">{v.traits.map(t => <li key={t}>{t}</li>)}</ul>}<Link className="arrow-link" href={`/seeds/${v.crop}/${v.slug}`}>Explore {v.name}<ArrowUpRight size={17}/></Link></article>) : <p>No matching variety. Try another name or choose a different crop.</p>}</div>
         <p className="guide-source">Source: Zadzamatura product brochure and crop information. Published yield potential is not a guarantee. Confirm current specifications, local suitability and availability with the agronomy team.</p>
       </div>
     </div>
@@ -35,9 +38,57 @@ const team = [
 ];
 export function RegionalTeam() {
   const [region, setRegion] = useState("Harare");
-  const person = team.find(p => p.region === region)!;
-  return <section className="regional-team container" id="regional-team">
-    <div className="regional-intro" data-reveal>{label("Closer to your field")}<h2>Local knowledge.<br/><em>A direct connection.</em></h2><p>Choose your region and speak with an agronomist about seed selection, product information and your next season.</p><label htmlFor="region-choice">Your region</label><select id="region-choice" value={region} onChange={e=>setRegion(e.target.value)}>{team.map(p=><option key={p.region}>{p.region}</option>)}</select></div>
-    <div className="regional-contact"><Photo name="field-harvest" alt="A ripe wheat field, photographed by Tocek"/><div className="regional-person" aria-live="polite"><span className="eyebrow"><MapPin size={14}/>{person.region}</span><h3>{person.name}</h3><p>{person.role}</p>{person.phones.map(phone=><a key={phone} href={`tel:${phone.replace(/ /g,"")}`}><Phone size={17}/>{phone}<ArrowUpRight size={16}/></a>)}</div></div>
-  </section>;
+  const person = team.find((p) => p.region === region)!;
+  return (
+    <section className="regional" id="regional-team">
+      <Curve fill="var(--ivory)" at="top" />
+      <div className="container regional-layout">
+        <div className="regional-copy">
+          <div data-reveal>
+            {label("Closer to your field")}
+            <h2>
+              Local roots.
+              <br />
+              <em>A direct connection.</em>
+            </h2>
+            <p>Touch your part of the map and speak with the agronomist who knows it.</p>
+          </div>
+          <label htmlFor="region-choice">Your region</label>
+          <select id="region-choice" value={region} onChange={(e) => setRegion(e.target.value)}>
+            {team.map((p) => (
+              <option key={p.region}>{p.region}</option>
+            ))}
+          </select>
+          <div className="regional-person" aria-live="polite">
+            <div key={person.region}>
+              <h3>{person.name}</h3>
+              <p>
+                {person.role}, {person.region}
+              </p>
+              {person.phones.map((phone) => (
+                <a key={phone} href={`tel:${phone.replace(/ /g, "")}`}>
+                  <Phone size={18} aria-hidden="true" />
+                  {phone}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        {/* The select above offers the same choice to keyboard and screen reader users. */}
+        <svg className="regional-map" viewBox={mapViewBox} aria-hidden="true" data-reveal="map">
+          {provinces.map((p, i) => (
+            <path key={i} d={p.d} className={p.region === region ? "is-active" : ""} style={{ "--i": i } as React.CSSProperties} onClick={() => setRegion(p.region)}>
+              <title>{p.region}</title>
+            </path>
+          ))}
+          <g className="regional-pin" style={{ transform: `translate(${pins[region][0]}px, ${pins[region][1]}px)` }}>
+            <circle className="regional-pulse" r="9" />
+            <path d="M0,0 C-13,-15 -13,-34 0,-37 C13,-34 13,-15 0,0 Z" />
+            <circle cy="-23" r="5" />
+          </g>
+        </svg>
+      </div>
+      <Curve fill="var(--ivory)" mirror />
+    </section>
+  );
 }

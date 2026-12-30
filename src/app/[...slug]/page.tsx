@@ -51,7 +51,7 @@ export async function generateMetadata({
       title: `${info.title} | Tocek Investments`,
       description: info.description,
       url: siteUrl + path,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+      images: [{ url: "/images/share.jpg", width: 1200, height: 630 }],
       siteName: "Tocek Investments",
       type: "website",
     },

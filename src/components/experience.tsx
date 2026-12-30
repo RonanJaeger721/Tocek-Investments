@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  ArrowLeft,
   ArrowRight,
   Check,
   Search,
@@ -42,7 +41,6 @@ export function ScrollEffects() {
     const register = () => {
       if (reducedMotion.matches) return;
       main.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
-        if (element.closest(".atlas-image")) return;
         if (tracked.has(element)) return;
         const box = element.getBoundingClientRect();
         const visible =
@@ -101,115 +99,6 @@ export function ScrollCue() {
       <span>Discover what grows ahead</span>
       <ArrowDown size={16} />
     </a>
-  );
-}
-export function SeedAtlas() {
-  const ids = ["sugar-beans", "sorghum", "soyabeans", "maize"];
-  const [active, setActive] = useState(0);
-  const crop = crops.find((c) => c.slug === ids[active])!;
-  return (
-    <section className="atlas-section" id="seed-atlas">
-      <div className="container">
-        <div className="section-heading" data-reveal>
-          <div>
-            {label("The seed collection")}
-            <h2>
-              Different crops.
-              <br />
-              <em>Shared possibilities.</em>
-            </h2>
-          </div>
-          <div>
-            <p>
-              Find your starting point. Explore the crops at the heart of our
-              agricultural business.
-            </p>
-            <ArrowLink href="/seeds">Explore the full portfolio</ArrowLink>
-          </div>
-        </div>
-        <div className="atlas">
-          <div className="atlas-image">
-            <Photo
-              key={crop.slug}
-              name={crop.image}
-              alt={photoAlt(crop.image, `${crop.name} field`)}
-            />
-            <span className="atlas-image-label">
-              FIELD STUDY / {crop.botanical.toUpperCase()}
-            </span>
-            <div className="atlas-count">
-              0{active + 1}
-              <span> / 04</span>
-            </div>
-          </div>
-          <div className="atlas-info">
-            <span className="eyebrow">EXPLORE BY CROP</span>
-            <div role="tablist" aria-label="Explore crops">
-              {ids.map((id, i) => (
-                <button
-                  key={id}
-                  id={`tab-${id}`}
-                  role="tab"
-                  aria-selected={active === i}
-                  aria-controls="crop-panel"
-                  tabIndex={active === i ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  onKeyDown={(e) => {
-                    if (
-                      ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
-                    ) {
-                      e.preventDefault();
-                      const next =
-                        e.key === "Home"
-                          ? 0
-                          : e.key === "End"
-                            ? 3
-                            : (i + (e.key === "ArrowRight" ? 1 : 3)) % 4;
-                      setActive(next);
-                      document.getElementById(`tab-${ids[next]}`)?.focus();
-                    }
-                  }}
-                >
-                  <span className="atlas-tab-num">0{i + 1}</span>
-                  {crops.find((c) => c.slug === id)!.name}
-                  <ArrowUpRight size={19} />
-                </button>
-              ))}
-            </div>
-            <div
-              className="atlas-note"
-              id="crop-panel"
-              role="tabpanel"
-              aria-labelledby={`tab-${crop.slug}`}
-              key={crop.slug}
-            >
-              <span className="eyebrow">
-                {crop.group} · {crop.botanical}
-              </span>
-              <p>{crop.description}</p>
-              <ArrowLink href={`/seeds/${crop.slug}`}>
-                Discover {crop.name.toLowerCase()}
-              </ArrowLink>
-            </div>
-            <div className="atlas-controls">
-              <button
-                aria-label="Previous crop"
-                onClick={() => setActive((active + 3) % 4)}
-              >
-                <ArrowLeft size={17} />
-              </button>
-              <span>SELECT A CROP TO EXPLORE</span>
-              <button
-                aria-label="Next crop"
-                onClick={() => setActive((active + 1) % 4)}
-              >
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 export function Catalogue() {

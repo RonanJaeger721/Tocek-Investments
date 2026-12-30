@@ -2,11 +2,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cropSrc, label } from "./ui";
+import { Curve } from "./ribbon";
 
 const steps = [
   { image: "field-grain", stage: "The seed", title: "Potential, in the hand.", text: "Every season starts here, with grain small enough to hold.", alt: "A hand holding wheat grain above a ripe field", position: "62% 82%" },
   { image: "field-wheat", stage: "The growth", title: "A beginning takes root.", text: "Then come the green weeks, when the whole field moves together.", alt: "Dande wheat growing green in the field", position: "50% 45%" },
-  { image: "field-pods", stage: "The promise", title: "The plant starts to fill.", text: "Pods form, and the field begins to show what it could give.", alt: "Green soya bean pods filling on the plant", position: "50% 45%" },
+  { image: "field-soya-pods", stage: "The promise", title: "The plant starts to fill.", text: "Pods form, and the field begins to show what it could give.", alt: "Green soya bean pods filling on the plant", position: "50% 45%" },
   { image: "field-harvest", stage: "The harvest", title: "A wider possibility.", text: "One seed has become a field, ready to be gathered in.", alt: "A ripe wheat field running up to a line of hills", position: "50% 60%" },
 ];
 const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 560px)";
@@ -62,6 +63,7 @@ export function SeedStory() {
   };
   return (
     <section className="story" ref={root} aria-labelledby="seed-story-title">
+      <Curve fill="var(--ivory)" at="top" />
       <div className="story-stage">
         <div className="story-copy">
           {label("From seed to harvest")}

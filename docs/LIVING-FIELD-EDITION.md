@@ -15,3 +15,13 @@
 - The final blue. The current blues are provisional; change `--brand-blue`, `--navy` and `--sky` in `globals.css`.
 - A preferred homepage background, if different.
 - Better photographs for ZS265, Peredovik and Okashana, and any for groundnuts, cowpeas and finger millet. Those crops still use stock images or drawings and are labelled that way.
+
+## Organic edition
+
+- `organic.css` holds the shape system. The ribbon sweep comes from the client's logo and the two-corner seed frame comes from their brochure photographs.
+- `ribbon.tsx`: section edges that flex with scroll speed, and the red variety ribbon.
+- `crop-wheel.tsx`: the crop wheel from the brochure cover, with buttons, swipe and links.
+- `field-guide.tsx`: agronomist map of Zimbabwe. Province outlines are from @svg-maps/zimbabwe (public domain). The select offers the same choice without the map.
+- Logo: the supplied artwork with its white background removed. The footer version reverses the black lettering to white; the ribbon and diamond keep their colours.
+- `variety-*.webp`: named photographs cropped from the client's product brochure. They are about 240px wide at source, so larger originals would sharpen the variety pages.
+- `images/share.jpg` is the preview card for WhatsApp and social links.

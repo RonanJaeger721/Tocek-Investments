@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -30,6 +31,7 @@ import {
   PartnershipCTA,
   Breadcrumb,
   photoAlt,
+  cropSrc,
 } from "./ui";
 import {
   Catalogue,
@@ -39,6 +41,7 @@ import {
 } from "./experience";
 import { EnquiryForm } from "./enquiry-form";
 import { VarietyGuide, RegionalTeam } from "./field-guide";
+import { Curve } from "./ribbon";
 import { SeasonPlanner } from "./season-planner";
 
 const deliveryEnabled = () =>
@@ -297,7 +300,7 @@ function Values() {
             <p>{v.text}</p>
             {i % 2 === 0 && (
               <Photo
-                name={i === 0 ? "field-grain" : "field-pods"}
+                name={i === 0 ? "field-grain" : "field-soya-pods"}
                 alt={i === 0 ? "A hand holding wheat grain, photographed by Tocek" : "Soya bean pods on the plant, photographed by Tocek"}
                 className="values-row-photo"
               />
@@ -339,7 +342,7 @@ function Solutions() {
             n: "03",
             title: "Agricultural products",
             desc: "Alongside seed, Tocek’s business includes agrochemicals. Speak to the team about current products and official product information.",
-            image: "field-pods",
+            image: "field-soya-pods",
             href: "/solutions/agricultural-products",
           },
         ].map((s) => (
@@ -560,6 +563,8 @@ function Global() {
         image="field-gloria"
       />
       <section className="global-page">
+        <Curve fill="var(--ivory)" at="top" />
+        <Curve fill="var(--ivory)" mirror />
         <div className="container">
           {label("Our presence")}
           <h2>
@@ -727,6 +732,7 @@ function CropPage({ slug }: { slug: string }) {
         italic="Explore the possibilities."
         description={c.description}
         image={c.image}
+        portrait
       />
       <div className="container">
         <Breadcrumb
@@ -766,7 +772,7 @@ function CropPage({ slug }: { slug: string }) {
           <h2>Explore the variety.</h2>
           {vs.map((v) => (
             <Link key={v.slug} href={`/seeds/${c.slug}/${v.slug}`}>
-              <span>{c.name}</span>
+              <Image src={cropSrc(v.photo || c.image)} alt="" width={120} height={150} />
               <h3>{v.name}</h3>
               <p>{v.description}{v.maturity && <small>Maturity: {v.maturity}</small>}</p>
               <ArrowUpRight size={24} />
@@ -819,6 +825,7 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
   return (
     <>
       <section className="variety-hero">
+        <Curve fill="var(--ivory)" />
         <div className="container">
           <Breadcrumb
             items={[
@@ -830,10 +837,13 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
           <div className="variety-layout">
             <div className="variety-art">
               <Photo
+                className="variety-main"
                 name={v.photo || c.image}
-                alt={v.photo ? `${v.name} ${c.name.toLowerCase()}, photographed by Tocek` : photoAlt(c.image, `${c.name}, not the named variety`)}
+                alt={photoAlt(v.photo || c.image, `${v.name} ${c.name.toLowerCase()}`)}
               />
-              <span>{v.photo ? `${v.name}, photographed by Tocek` : `${c.name}. Image does not show ${v.name}.`}</span>
+              {v.field && (
+                <Photo className="variety-field" name={v.field} alt={photoAlt(v.field, `${c.name} in the field`)} />
+              )}
             </div>
             <div>
               <span className="eyebrow">{c.name} / ZADZAMATURA</span>

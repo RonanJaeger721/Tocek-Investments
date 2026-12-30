@@ -4,6 +4,7 @@ import { Navigation, Footer } from "@/components/navigation";
 import { ScrollEffects } from "@/components/experience";
 import { company, siteUrl } from "@/lib/content";
 import "./globals.css";
+import "./organic.css";
 const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_ZW",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/images/share.jpg",
         width: 1200,
         height: 630,
         alt: "Zadzamatura. Growing possibilities. Beyond borders.",

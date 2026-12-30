@@ -9,11 +9,14 @@ import {
   PartnershipCTA,
   photoAlt,
 } from "@/components/ui";
-import { ScrollCue, SeedAtlas, PresenceMap } from "@/components/experience";
+import { ScrollCue } from "@/components/experience";
+import { CropWheel } from "@/components/crop-wheel";
+import { Curve, VarietyRibbon } from "@/components/ribbon";
+import { RegionalTeam } from "@/components/field-guide";
 import { resourceItems } from "@/lib/content";
 import { SeedStory } from "@/components/seed-story";
 import { LivingField } from "@/components/living-field";
-import { SeasonPlanner, VarietyRibbon } from "@/components/season-planner";
+import { SeasonPlanner } from "@/components/season-planner";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
@@ -53,6 +56,7 @@ export default function Home() {
         <div className="container hero-foot">
           <ScrollCue />
         </div>
+        <Curve fill="var(--ivory)" />
       </section>
       <section className="introduction container" id="introduction">
         <div className="intro-heading" data-reveal>
@@ -79,19 +83,15 @@ export default function Home() {
       </section>
       <VarietyRibbon />
       <SeedStory />
-      <SeedAtlas />
+      <CropWheel />
       <SeasonPlanner />
       <section className="production-section">
+        <Curve fill="var(--ivory)" at="top" />
         <div className="production-visual">
           <Photo
             name="field-sorghum"
             alt="Macia sorghum field, photographed by Tocek"
           />
-          <div className="photo-note">
-            THE CARE BEHIND THE CROP
-            <br />
-            <span>From production to possibility.</span>
-          </div>
         </div>
         <div className="production-copy" data-reveal>
           {label("The work behind the seed")}
@@ -126,6 +126,7 @@ export default function Home() {
             Explore our capabilities
           </ArrowLink>
         </div>
+        <Curve fill="var(--ivory)" mirror />
       </section>
       <section className="research-section container">
         <div className="research-title" data-reveal>
@@ -152,30 +153,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="global-section">
-        <div className="container">
-          <div className="global-heading" data-reveal>
-            <div>
-              {label("An international outlook")}
-              <h2>
-                Local roots.
-                <br />
-                <em>A wider horizon.</em>
-              </h2>
-            </div>
-            <div>
-              <p>
-                Our roots are in Zimbabwe. Our ambition reaches further, through
-                productive relationships and conversations across borders.
-              </p>
-              <ArrowLink href="/global-presence" light>
-                Discover our outlook
-              </ArrowLink>
-            </div>
-          </div>
-          <PresenceMap />
-        </div>
-      </section>
+      <RegionalTeam />
       <section className="field-feature">
         <Photo
           name="field-harvest"
