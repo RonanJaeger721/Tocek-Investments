@@ -224,6 +224,8 @@ export function Footer() {
           <Link href="/global-presence">Global presence</Link>
           <Link href="/partnerships">Partnerships</Link>
           <Link href="/resources">Farmer resources</Link>
+          <Link href="/resources/product-guide">Variety guide</Link>
+          <a href="https://www.valleyseeds.co.zw/" target="_blank" rel="noreferrer">Valley Seeds · Sister company</a>
           <Link href="/insights">Insights & news</Link>
         </div>
         <div className="footer-address">
@@ -242,7 +244,7 @@ export function Footer() {
         <span>© {new Date().getFullYear()} Tocek Investments (Pvt) Ltd</span>
         <Link href="/privacy">Privacy policy</Link>
         <a href="https://wa.me/263789937251" target="_blank" rel="noreferrer">
-          Designed & Developed by Jaeger Media.
+          Website built & developed by Jaeger Media
         </a>
       </div>
       <div className="footer-land" aria-hidden="true">

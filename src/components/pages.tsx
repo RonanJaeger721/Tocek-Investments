@@ -37,6 +37,7 @@ import {
   ShareButton,
 } from "./experience";
 import { EnquiryForm } from "./enquiry-form";
+import { VarietyGuide, RegionalTeam } from "./field-guide";
 
 const deliveryEnabled = () =>
   !!(
@@ -93,6 +94,7 @@ function ContactDetails() {
         <div>
           <span>TELEPHONE</span>
           <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
       </div>
       <div>
@@ -664,6 +666,7 @@ function Contact() {
         <ContactDetails />
         <EnquiryForm deliveryEnabled={deliveryEnabled()} />
       </section>
+      <RegionalTeam />
       <section className="container contact-faq">
         {label("A little more information")}
         <h2>Before we speak.</h2>
@@ -704,6 +707,7 @@ function Seeds() {
         image="hero"
       />
       <Catalogue />
+      <section className="container guide-entry"><ArrowLink href="/resources/product-guide">Compare the published variety details</ArrowLink></section>
       <PartnershipCTA />
     </>
   );
@@ -832,9 +836,9 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
               <h1>{v.name}</h1>
               <p className="lead">{v.description}</p>
               <p>
-                This variety has been featured by the agricultural brand.
-                Current specifications, packaging and availability are confirmed
-                directly by Tocek.
+                Product information below comes from the client-supplied guide.
+                Confirm current specifications, suitability, packaging and availability
+                directly with the agronomy team. Yield potential is not a guarantee.
               </p>
               {specs.length > 0 && (
                 <dl>
@@ -862,7 +866,7 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                View brand reference <ArrowUpRight size={13} />
+                View the product guide <ArrowUpRight size={13} />
               </a>
             </div>
           </div>
@@ -895,6 +899,7 @@ function Resources() {
       />
       <section className="container resource-section">
         <ResourceBrowser />
+        <ArrowLink href="/resources/product-guide">Explore our seed variety guide</ArrowLink>
       </section>
       <section className="trusted-resources container">
         <div>
@@ -1206,6 +1211,7 @@ function Privacy() {
   );
 }
 export function ContentPage({ path }: { path: string }) {
+  if (path === "/resources/product-guide") return <><PageHero kicker="Seed selection / Variety guide" title="A closer look." italic="A clearer choice." description="Explore our seed varieties, published maturity information and product characteristics, then speak with the team about your field." image="field-wheat"/><VarietyGuide/><RegionalTeam/><PartnershipCTA/></>;
   if (path === "/about") return <About />;
   if (path === "/about/our-story") return <Story />;
   if (path === "/about/our-values") return <Values />;

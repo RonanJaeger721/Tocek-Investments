@@ -112,7 +112,9 @@ export function PageHero({
       <Photo
         name={image}
         alt={
-          illustrated.includes(image)
+          image.startsWith("field-")
+            ? "Client-supplied agricultural field photograph"
+            : illustrated.includes(image)
             ? "Agricultural crop study — botanical illustration"
             : "Agricultural crop study — illustrative photography"
         }
@@ -133,7 +135,7 @@ export function PageHero({
         <p>{description}</p>
       </div>
       <span className="image-caption">
-        AGRICULTURAL PERSPECTIVES · ILLUSTRATIVE IMAGERY
+        {image.startsWith("field-") ? "FROM THE FIELD · TOCEK PHOTOGRAPHY" : "AGRICULTURAL PERSPECTIVES · ILLUSTRATIVE IMAGERY"}
       </span>
     </section>
   );

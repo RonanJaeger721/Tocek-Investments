@@ -38,7 +38,7 @@ export const siteUrl =
 export type Crop = {
   slug: string;
   name: string;
-  group: "Cereals" | "Legumes" | "Oilseeds";
+  group: "Cereals" | "Legumes" | "Oilseeds" | "Pastures";
   botanical: string;
   image: string;
   description: string;
@@ -60,7 +60,7 @@ export const crops: Crop[] = [
     name: "Soyabeans",
     group: "Legumes",
     botanical: "Glycine max",
-    image: "soyabeans",
+    image: "field-soya",
     description:
       "Soyabean seed for agricultural production. Request the current variety list, technical information and supply options.",
     source: "Company profile 2024",
@@ -130,7 +130,7 @@ export const crops: Crop[] = [
     name: "Wheat",
     group: "Cereals",
     botanical: "Triticum aestivum",
-    image: "wheat",
+    image: "field-wheat",
     description:
       "Wheat seed forms part of the company’s portfolio. Request available variety and supply information.",
     source: "Company profile 2024",
@@ -145,6 +145,8 @@ export const crops: Crop[] = [
       "A small grain crop in our portfolio. Speak to the team about the current seed offering.",
     source: "Company profile 2024",
   },
+  { slug: "rhodes-grass", name: "Rhodes grass", group: "Pastures", botanical: "Chloris gayana", image: "field-rhodes", description: "Katambora Rhodes Grass. Explore pasture seed and discuss your forage requirements with our team.", source: "Ayanda, WhatsApp, 29 December 2026" }
+
 ];
 export type Variety = {
   slug: string;
@@ -161,22 +163,136 @@ export type Variety = {
 };
 export const varieties: Variety[] = [
   {
-    slug: "zs265",
-    name: "ZS265",
-    crop: "maize",
-    description:
-      "A maize variety featured by Zadzamatura. Contact the team for the current technical sheet, suitability and availability.",
-    source:
-      "https://www.linkedin.com/posts/zadzamatura-private-limited_seedquality-maizeseed-zs265-activity-7288600620633104386-k0Fg",
+    "slug": "zd651",
+    "name": "ZD 651",
+    "crop": "maize",
+    "description": "White early to medium maturity hybrid with excellent grain quality.",
+    "source": "/resources/product-guide",
+    "maturity": "120–125 days",
+    "yieldPotential": "Up to 8 t/ha"
   },
   {
-    slug: "nua45",
-    name: "NUA45",
-    crop: "sugar-beans",
-    description:
-      "A sugar bean variety featured by Zadzamatura. Request the technical information and current supply details from Tocek.",
-    source: "https://zw.linkedin.com/company/zadzamatura-private-limited",
+    "slug": "zd621",
+    "name": "ZD 621",
+    "crop": "maize",
+    "description": "White medium maturing hybrid with good drought tolerance and standability.",
+    "source": "/resources/product-guide",
+    "maturity": "125–130 days",
+    "yieldPotential": "Up to 9.5 t/ha"
   },
+  {
+    "slug": "zd509",
+    "name": "ZD 509",
+    "crop": "maize",
+    "description": "White early to medium maturing hybrid, suitable for grain and green maize production.",
+    "source": "/resources/product-guide",
+    "maturity": "130–135 days",
+    "yieldPotential": "8–11 t/ha"
+  },
+  {
+    "slug": "zs265",
+    "name": "ZS265",
+    "crop": "maize",
+    "description": "White early to medium maturing hybrid with wide regional adaptation.",
+    "source": "/resources/product-guide",
+    "maturity": "130–135 days",
+    "yieldPotential": "7–12 t/ha"
+  },
+  {
+    "slug": "bimha",
+    "name": "Bimha",
+    "crop": "soyabeans",
+    "description": "Broad-leafed soyabean variety with a determinate growth habit and yellow seeds.",
+    "source": "/resources/product-guide",
+    "maturity": "120–125 days",
+    "yieldPotential": "Up to 4 t/ha"
+  },
+  {
+    "slug": "nua45",
+    "name": "NUA45",
+    "crop": "sugar-beans",
+    "description": "Very early maturing, large kidney-sized biofortified sugar bean variety.",
+    "source": "/resources/product-guide",
+    "maturity": "90–95 days",
+    "yieldPotential": "Up to 2.9 t/ha"
+  },
+  {
+    "slug": "gloria",
+    "name": "Gloria",
+    "crop": "sugar-beans",
+    "description": "Early maturing, semi-determinate bushy bean variety.",
+    "source": "/resources/product-guide",
+    "maturity": "93 days",
+    "yieldPotential": "Up to 3 t/ha"
+  },
+  {
+    "slug": "dande",
+    "name": "Dande",
+    "crop": "wheat",
+    "description": "Medium maturing cultivar suited to irrigated winter wheat production.",
+    "source": "/resources/product-guide",
+    "maturity": "138 days in the highveld; 108 days in the lowveld",
+    "yieldPotential": "Up to 8 t/ha"
+  },
+  {
+    "slug": "okashana",
+    "name": "Okashana",
+    "crop": "pearl-millet",
+    "description": "Early maturing pearl millet with light grey grain and good drought tolerance.",
+    "source": "/resources/product-guide",
+    "maturity": "85–90 days"
+  },
+  {
+    "slug": "macia",
+    "name": "Macia",
+    "crop": "sorghum",
+    "description": "White early maturing, dwarf to semi-dwarf sorghum for drought-prone areas.",
+    "source": "/resources/product-guide",
+    "maturity": "115–120 days",
+    "yieldPotential": "Up to 1 t/ha"
+  },
+  {
+    "slug": "njiva",
+    "name": "Njiva",
+    "crop": "groundnuts",
+    "description": "Short-duration groundnut with an open growth habit and two-seeded pods.",
+    "source": "/resources/product-guide",
+    "maturity": "120–130 days",
+    "yieldPotential": "Kernel yield up to 1 t/ha"
+  },
+  {
+    "slug": "cbc2",
+    "name": "CBC2",
+    "crop": "cowpeas",
+    "description": "Very early maturing cowpea variety.",
+    "source": "/resources/product-guide",
+    "maturity": "75–85 days",
+    "yieldPotential": "1–1.5 t/ha"
+  },
+  {
+    "slug": "it18",
+    "name": "IT 18",
+    "crop": "cowpeas",
+    "description": "Upright, semi-bushy cowpea variety.",
+    "source": "/resources/product-guide",
+    "maturity": "88 days",
+    "yieldPotential": "1–1.5 t/ha"
+  },
+  {
+    "slug": "peredovik",
+    "name": "Peredovik",
+    "crop": "sunflower",
+    "description": "Sunflower with nodding heads at maturity and black seeds.",
+    "source": "/resources/product-guide",
+    "maturity": "110 days"
+  },
+  {
+    "slug": "katambora",
+    "name": "Katambora",
+    "crop": "rhodes-grass",
+    "description": "Rhodes grass pasture seed identified by the client.",
+    "source": "/resources/product-guide"
+  }
 ];
 export const nav = [
   { label: "Home", href: "/" },
@@ -220,6 +336,7 @@ export const nav = [
     children: [
       ["News & updates", "/insights"],
       ["Farmer resources", "/resources"],
+      ["Seed variety guide", "/resources/product-guide"],
     ],
   },
 ];
@@ -258,7 +375,7 @@ export const resourceItems = [
     category: "Business",
     summary:
       "Bring a clear picture of your market, organisation and supply requirements to the table.",
-    image: "wheat",
+    image: "field-wheat",
     body: [
       "Introduce your organisation, where it operates and the customer groups it serves. Describe your interest in distribution, commercial supply or a specific crop category.",
       "Share the countries and locations relevant to your enquiry. Cross-border supply is subject to confirmation of availability, regulatory requirements and commercial terms.",
@@ -269,6 +386,7 @@ export const resourceItems = [
 ];
 export const pageInfo: Record<string, { title: string; description: string }> =
   {
+    "/resources/product-guide": { title: "Seed variety guide", description: "Explore Zadzamatura varieties, published maturity information and direct regional agronomy contacts." },
     "/about": {
       title: "About Zadzamatura",
       description:

@@ -233,7 +233,7 @@ export function Catalogue() {
           role="group"
           aria-label="Filter crop categories"
         >
-          {["All crops", "Cereals", "Legumes", "Oilseeds"].map((f) => (
+          {["All crops", "Cereals", "Legumes", "Oilseeds", "Pastures"].map((f) => (
             <button
               aria-pressed={filter === f}
               key={f}

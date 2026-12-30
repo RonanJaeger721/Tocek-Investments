@@ -17,8 +17,8 @@ export default function Home() {
     <>
       <section className="home-hero">
         <Photo
-          name="hero"
-          alt="Golden evening light across a maize field — illustrative agricultural photography"
+          name="field-wheat"
+          alt="Dande wheat growing in the field, supplied by Tocek"
           priority
           sizes="100vw"
         />
@@ -39,8 +39,8 @@ export default function Home() {
           <div className="hero-bottom">
             <div>
               <p>
-                A Zimbabwean agricultural enterprise.
-                <br />A shared ambition for what grows next.
+                A Seed Company built around farmers.
+                <br />From the first seed to the next harvest.
               </p>
               <div className="hero-actions">
                 <ButtonLink href="/seeds">Explore our seeds</ButtonLink>
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
       <section className="introduction container" id="introduction">
         <div className="intro-heading" data-reveal>
-          {label("A business built around growth")}
+          {label("A Seed Company built around growth")}
           <h2>
             Small beginnings.
             <br />
@@ -106,6 +106,7 @@ export default function Home() {
       </section>
       <SeedStory />
       <SeedAtlas />
+      <section className="field-guide-band container" data-reveal><div>{label("Your season. Your selection.")}<h2>Find the seed.<br/><em>Know the details.</em></h2><p>Explore our variety guide, with maturity information and a direct route to our agronomy team.</p></div><div className="guide-band-links"><ArrowLink href="/resources/product-guide">Open the variety guide</ArrowLink><ArrowLink href="/contact#regional-team">Find your regional agronomist</ArrowLink></div></section>
       <section className="production-section">
         <div className="production-visual">
           <Photo
@@ -168,8 +169,8 @@ export default function Home() {
         </div>
         <div className="research-photo" data-reveal>
           <Photo
-            name="new-growth"
-            alt="AI-generated illustrative young maize plant emerging from agricultural soil"
+            name="field-soya"
+            alt="A farmer inspecting a soya bean field, supplied by Tocek"
           />
           <div className="research-caption">
             <span>THE FIELD IS OUR STARTING POINT</span>
@@ -203,8 +204,8 @@ export default function Home() {
       </section>
       <section className="field-feature">
         <Photo
-          name="hero"
-          alt="Sunlight illuminating a maize field — illustrative photography"
+          name="field-harvest"
+          alt="A mature crop field photographed by Tocek"
         />
         <div className="field-feature-content" data-reveal>
           <span className="eyebrow">THE REASON WE GROW</span>
@@ -220,7 +221,7 @@ export default function Home() {
           </p>
         </div>
         <span className="image-caption">
-          ILLUSTRATIVE AGRICULTURAL PHOTOGRAPHY
+          FROM THE FIELD · TOCEK PHOTOGRAPHY
         </span>
       </section>
       <section className="audiences container">
@@ -311,6 +312,10 @@ export default function Home() {
             <ArrowLink href="/insights">Visit our newsroom</ArrowLink>
           </div>
         </div>
+      </section>
+      <section className="sister-company container" data-reveal>
+        <div>{label("Our sister company")}<h2>Growing alongside<br/><em>Valley Seeds.</em></h2></div>
+        <div><p>A shared connection to Zimbabwean agriculture. Discover our sister company and its work in seed.</p><a className="arrow-link" href="https://www.valleyseeds.co.zw/" target="_blank" rel="noreferrer">Visit Valley Seeds <ArrowUpRight size={18}/></a></div>
       </section>
       <PartnershipCTA />
     </>
