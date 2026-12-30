@@ -29,6 +29,7 @@ import {
   ButtonLink,
   PartnershipCTA,
   Breadcrumb,
+  photoAlt,
 } from "./ui";
 import {
   Catalogue,
@@ -38,6 +39,7 @@ import {
 } from "./experience";
 import { EnquiryForm } from "./enquiry-form";
 import { VarietyGuide, RegionalTeam } from "./field-guide";
+import { SeasonPlanner } from "./season-planner";
 
 const deliveryEnabled = () =>
   !!(
@@ -51,7 +53,7 @@ function Intro({
   kicker,
   title,
   children,
-  image = "seed-detail",
+  image = "field-grain",
 }: {
   kicker: string;
   title: string;
@@ -65,7 +67,7 @@ function Intro({
         <h2>{title}</h2>
         <Photo
           name={image}
-          alt="Illustrative agricultural seed and crop imagery"
+          alt={photoAlt(image, "Seed and crop detail")}
           className="interior-intro-photo"
           sizes="(max-width:760px) 90vw, 42vw"
         />
@@ -123,8 +125,8 @@ function ContactDetails() {
       </div>
       <figure className="contact-detail-image">
         <Photo
-          name="new-growth"
-          alt="AI-generated illustrative crop seedling, not a Tocek farm photograph"
+          name="field-grain"
+          alt="A hand holding wheat grain, photographed by Tocek"
         />
       </figure>
     </aside>
@@ -138,6 +140,7 @@ function About() {
         title="Rooted in the land."
         italic="Focused on what’s next."
         description="A Zimbabwean agricultural business with seed at its heart and partnership in its outlook."
+        image="field-harvest"
       />
       <Intro kicker="Who we are" title="The potential in every beginning.">
         <p className="lead">
@@ -175,7 +178,7 @@ function About() {
         </div>
       </section>
       <section className="about-pair container">
-        <Photo name="sorghum" alt="Sorghum field — illustrative photography" />
+        <Photo name="field-sorghum" alt="Macia sorghum field, photographed by Tocek" />
         <div data-reveal>
           {label("The way we work")}
           <h2>
@@ -204,7 +207,7 @@ function Story() {
         title="A Zimbabwean beginning."
         italic="A growing perspective."
         description="The roots of a business focused on seed, agriculture and productive relationships."
-        image="hero"
+        image="field-harvest"
       />
       <section className="container story-section">
         <div>
@@ -267,7 +270,7 @@ function Values() {
         title="What we put in."
         italic="What we stand for."
         description="A considered approach to agriculture, product information and working relationships."
-        image="sorghum"
+        image="field-sorghum"
       />
       <section className="container values-list">
         {[
@@ -294,8 +297,8 @@ function Values() {
             <p>{v.text}</p>
             {i % 2 === 0 && (
               <Photo
-                name={i === 0 ? "seed-detail" : "new-growth"}
-                alt="Illustrative agricultural seed and growth imagery"
+                name={i === 0 ? "field-grain" : "field-pods"}
+                alt={i === 0 ? "A hand holding wheat grain, photographed by Tocek" : "Soya bean pods on the plant, photographed by Tocek"}
                 className="values-row-photo"
               />
             )}
@@ -314,7 +317,7 @@ function Solutions() {
         title="From the seed."
         italic="To the season ahead."
         description="Seed production, processing and agricultural supply, connected through one business."
-        image="sorghum"
+        image="field-sorghum"
       />
       <section className="container solutions-editorial">
         {[
@@ -322,26 +325,26 @@ function Solutions() {
             n: "01",
             title: "Seed portfolio",
             desc: "Explore our crop categories and featured varieties. Request current availability and product information.",
-            image: "hero",
+            image: "field-gloria",
             href: "/seeds",
           },
           {
             n: "02",
             title: "Seed production & processing",
             desc: "A business spanning contracted growers, seed processing, packing and distribution. Discuss production or toll processing requirements.",
-            image: "sorghum",
+            image: "field-sorghum",
             href: "/solutions/seed-production",
           },
           {
             n: "03",
             title: "Agricultural products",
             desc: "Alongside seed, Tocek’s business includes agrochemicals. Speak to the team about current products and official product information.",
-            image: "wheat",
+            image: "field-pods",
             href: "/solutions/agricultural-products",
           },
         ].map((s) => (
           <article key={s.n}>
-            <Photo name={s.image} alt="Illustrative crop photography" />
+            <Photo name={s.image} alt={photoAlt(s.image, s.title)} />
             <div data-reveal>
               <span className="eyebrow">CAPABILITY / {s.n}</span>
               <h2>{s.title}</h2>
@@ -363,7 +366,7 @@ function Production() {
         title="The work before"
         italic="the growing season."
         description="Connecting contracted seed production, processing, packing and distribution."
-        image="sorghum"
+        image="field-sorghum"
       />
       <Intro kicker="A connected seed business" title="Care at each stage.">
         <p className="lead">
@@ -420,7 +423,7 @@ function Agricultural() {
         title="The right conversation."
         italic="For your requirements."
         description="Enquire about seed products and agrochemical information from the Tocek team."
-        image="wheat"
+        image="field-gloria"
       />
       <Intro
         kicker="Product enquiries"
@@ -462,7 +465,7 @@ function Research({ quality = false }: { quality?: boolean }) {
             ? "Understanding the work behind production, processing and product information."
             : "Field evaluation connects crop development with the practical questions of agriculture."
         }
-        image={quality ? "hero" : "wheat"}
+        image={quality ? "field-sorghum" : "field-gloria"}
       />
       <Intro
         kicker={
@@ -475,7 +478,7 @@ function Research({ quality = false }: { quality?: boolean }) {
             ? "Quality starts with the work."
             : "The field asks better questions."
         }
-        image={quality ? "seed-detail" : "new-growth"}
+        image={quality ? "field-grain" : "field-soya"}
       >
         <p className="lead">
           {quality
@@ -531,8 +534,8 @@ function Research({ quality = false }: { quality?: boolean }) {
       </section>
       <section className="research-panoramic">
         <Photo
-          name="sorghum"
-          alt="Sorghum field study — illustrative photography"
+          name="field-sorghum"
+          alt="Macia sorghum field, photographed by Tocek"
         />
         <div>
           <h2>
@@ -554,7 +557,7 @@ function Global() {
         title="Zimbabwean roots."
         italic="An international outlook."
         description="Developing agricultural relationships beyond borders, with a clear starting point in Zimbabwe."
-        image="hero"
+        image="field-gloria"
       />
       <section className="global-page">
         <div className="container">
@@ -570,7 +573,7 @@ function Global() {
       <Intro
         kicker="Connect across borders"
         title="Let’s understand your market."
-        image="hero"
+        image="field-gloria"
       >
         <p className="lead">
           Tocek is developing its international business relationships and
@@ -607,7 +610,7 @@ function Partnerships({ distribution = false }: { distribution?: boolean }) {
             ? "A conversation for distributors, agricultural retailers and commercial supply organisations."
             : "A starting point for agricultural businesses, distributors, growers and technical collaborators."
         }
-        image={distribution ? "wheat" : "sorghum"}
+        image={distribution ? "field-gloria" : "field-sorghum"}
       />
       <section className="partnership-paths container">
         <div>
@@ -660,7 +663,7 @@ function Contact() {
         title="The next season."
         italic="Starts with a conversation."
         description="Seed enquiries, commercial requirements and international partnerships. Let’s connect."
-        image="hero"
+        image="field-gloria"
       />
       <section className="contact-layout container">
         <ContactDetails />
@@ -704,7 +707,7 @@ function Seeds() {
         title="Every crop."
         italic="A new possibility."
         description="Explore the collection. Find a crop. Start an informed conversation about the right seed for your requirements."
-        image="hero"
+        image="field-gloria"
       />
       <Catalogue />
       <section className="container guide-entry"><ArrowLink href="/resources/product-guide">Compare the published variety details</ArrowLink></section>
@@ -765,7 +768,7 @@ function CropPage({ slug }: { slug: string }) {
             <Link key={v.slug} href={`/seeds/${c.slug}/${v.slug}`}>
               <span>{c.name}</span>
               <h3>{v.name}</h3>
-              <p>Request the current technical information and availability.</p>
+              <p>{v.description}{v.maturity && <small>Maturity: {v.maturity}</small>}</p>
               <ArrowUpRight size={24} />
             </Link>
           ))}
@@ -810,6 +813,7 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
     ["Maturity", v.maturity],
     ["Suitable regions", v.regions],
     ["Yield potential", v.yieldPotential],
+    ["Seed rate", v.seedRate],
     ["Packaging", v.packaging],
   ].filter(([, value]) => value);
   return (
@@ -826,20 +830,15 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
           <div className="variety-layout">
             <div className="variety-art">
               <Photo
-                name={c.image}
-                alt={`${c.name} crop illustration; not a photograph of the named variety`}
+                name={v.photo || c.image}
+                alt={v.photo ? `${v.name} ${c.name.toLowerCase()}, photographed by Tocek` : photoAlt(c.image, `${c.name}, not the named variety`)}
               />
-              <span>ILLUSTRATIVE CROP IMAGE · {c.botanical.toUpperCase()}</span>
+              <span>{v.photo ? `${v.name}, photographed by Tocek` : `${c.name}. Image does not show ${v.name}.`}</span>
             </div>
             <div>
               <span className="eyebrow">{c.name} / ZADZAMATURA</span>
               <h1>{v.name}</h1>
               <p className="lead">{v.description}</p>
-              <p>
-                Product information below comes from the client-supplied guide.
-                Confirm current specifications, suitability, packaging and availability
-                directly with the agronomy team. Yield potential is not a guarantee.
-              </p>
               {specs.length > 0 && (
                 <dl>
                   {specs.map(([key, value]) => (
@@ -850,8 +849,23 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
                   ))}
                 </dl>
               )}
+              {v.traits && (
+                <div className="variety-traits">
+                  <h2>Published characteristics</h2>
+                  <ul>
+                    {v.traits.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p className="variety-caution">
+                From the Zadzamatura product brochure. Yield potential is not a
+                guarantee. Confirm current specifications, suitability and
+                availability with the agronomy team.
+              </p>
               <ButtonLink
-                href={`/contact?interest=Seed%20products&product=${v.name}`}
+                href={`/contact?interest=Seed%20products&product=${encodeURIComponent(v.name)}`}
               >
                 Request product information
               </ButtonLink>
@@ -895,7 +909,7 @@ function Resources() {
         title="Better questions."
         italic="Informed beginnings."
         description="Useful checklists to prepare your seed and supply conversations, with routes to trusted agricultural information."
-        image="wheat"
+        image="field-harvest"
       />
       <section className="container resource-section">
         <ResourceBrowser />
@@ -964,7 +978,7 @@ function ResourceArticle({ slug }: { slug: string }) {
         </div>
         <Photo
           name={r.image}
-          alt="Illustrative agricultural crop photography"
+          alt={photoAlt(r.image, r.title)}
         />
       </div>
       <article className="reading-article">
@@ -1004,7 +1018,7 @@ function Insights() {
         title="The agricultural"
         italic="conversation continues."
         description="Company perspectives, resources and the next chapter of Tocek Investments."
-        image="sorghum"
+        image="field-harvest"
       />
       {news.length > 0 && (
         <section className="container resource-section">
@@ -1053,7 +1067,7 @@ function Insights() {
           </ArrowLink>
         </div>
         <div className="newsroom-feature">
-          <Photo name="wheat" alt="Illustrative wheat crop photography" />
+          <Photo name="field-harvest" alt="A ripe wheat field, photographed by Tocek" />
           <span className="eyebrow">EXPLORE THE BUSINESS</span>
           <h3>Discover the work behind the seed.</h3>
           <ArrowLink href="/research">Research & innovation</ArrowLink>
@@ -1158,7 +1172,7 @@ function Privacy() {
         title="Your enquiry."
         italic="Handled with care."
         description="Information about the details you choose to share with Tocek Investments."
-        image="wheat"
+        image="field-gloria"
       />
       <article className="reading-article privacy">
         <h2>Information you provide</h2>
@@ -1180,9 +1194,10 @@ function Privacy() {
           When online delivery is enabled, form information is processed through
           the configured email delivery service, Resend. Cloudflare Turnstile is
           used for spam protection. Their processing may occur outside Zimbabwe.
-          If the form states that delivery is unavailable, it does not submit
-          your details. The copy-enquiry option only copies information to your
-          device clipboard.
+          Otherwise, the form opens a prepared message in your own email app and
+          submits nothing itself. Your message is sent only if you choose to send
+          it. The copy-enquiry option only copies information to your device
+          clipboard.
         </p>
         <h2>External services</h2>
         <p>
@@ -1211,7 +1226,7 @@ function Privacy() {
   );
 }
 export function ContentPage({ path }: { path: string }) {
-  if (path === "/resources/product-guide") return <><PageHero kicker="Seed selection / Variety guide" title="A closer look." italic="A clearer choice." description="Explore our seed varieties, published maturity information and product characteristics, then speak with the team about your field." image="field-wheat"/><VarietyGuide/><RegionalTeam/><PartnershipCTA/></>;
+  if (path === "/resources/product-guide") return <><PageHero kicker="Seed selection / Variety guide" title="A closer look." italic="A clearer choice." description="Explore our seed varieties, published maturity information and product characteristics, then speak with the team about your field." image="field-gloria"/><VarietyGuide/><SeasonPlanner/><RegionalTeam/><PartnershipCTA/></>;
   if (path === "/about") return <About />;
   if (path === "/about/our-story") return <Story />;
   if (path === "/about/our-values") return <Values />;

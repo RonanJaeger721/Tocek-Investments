@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Sprout, Fingerprint, Globe2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   Photo,
   ArrowLink,
   ButtonLink,
   label,
   PartnershipCTA,
+  photoAlt,
 } from "@/components/ui";
 import { ScrollCue, SeedAtlas, PresenceMap } from "@/components/experience";
 import { resourceItems } from "@/lib/content";
 import { SeedStory } from "@/components/seed-story";
+import { LivingField } from "@/components/living-field";
+import { SeasonPlanner, VarietyRibbon } from "@/components/season-planner";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
       <section className="home-hero">
-        <Photo
-          name="field-wheat"
-          alt="Dande wheat growing in the field, supplied by Tocek"
-          priority
-          sizes="100vw"
-        />
-        <div className="hero-shade" />
+        <LivingField />
         <div className="hero-topline">
           <span>ROOTED IN ZIMBABWE</span>
           <span>AGRICULTURE / INNOVATION / PARTNERSHIPS</span>
@@ -32,15 +29,17 @@ export default function Home() {
             <span /> ZADZAMATURA · BY TOCEK INVESTMENTS
           </div>
           <h1>
-            Growing possibilities.
-            <br />
-            <em>Beyond borders.</em>
+            <span>A seed company</span>
+            <span>
+              built around <em>farmers.</em>
+            </span>
           </h1>
           <div className="hero-bottom">
             <div>
               <p>
-                A Seed Company built around farmers.
-                <br />From the first seed to the next harvest.
+                Growing possibilities. Beyond borders.
+                <br />
+                From the first seed to the next harvest.
               </p>
               <div className="hero-actions">
                 <ButtonLink href="/seeds">Explore our seeds</ButtonLink>
@@ -49,27 +48,15 @@ export default function Home() {
                 </ArrowLink>
               </div>
             </div>
-            <Link href="/partnerships" className="hero-partner">
-              <span>
-                Good partnerships.
-                <br />
-                Greater possibilities.
-              </span>
-              <span className="circle-arrow">
-                <ArrowUpRight size={22} />
-              </span>
-            </Link>
           </div>
         </div>
         <div className="container hero-foot">
           <ScrollCue />
-          <span>01 — A NEW PERSPECTIVE ON GROWTH</span>
         </div>
-        <span className="hero-vertical">ZADZAMATURA / ZIMBABWE</span>
       </section>
       <section className="introduction container" id="introduction">
         <div className="intro-heading" data-reveal>
-          {label("A Seed Company built around growth")}
+          {label("Where it begins")}
           <h2>
             Small beginnings.
             <br />
@@ -89,29 +76,16 @@ export default function Home() {
           </p>
           <ArrowLink href="/about">Get to know Zadzamatura</ArrowLink>
         </div>
-        <div className="intro-baseline">
-          <span>
-            <Sprout size={18} />
-            SEED & AGRICULTURE
-          </span>
-          <span>
-            <Fingerprint size={18} />
-            ZIMBABWEAN ROOTS
-          </span>
-          <span>
-            <Globe2 size={18} />
-            INTERNATIONAL OUTLOOK
-          </span>
-        </div>
       </section>
+      <VarietyRibbon />
       <SeedStory />
       <SeedAtlas />
-      <section className="field-guide-band container" data-reveal><div>{label("Your season. Your selection.")}<h2>Find the seed.<br/><em>Know the details.</em></h2><p>Explore our variety guide, with maturity information and a direct route to our agronomy team.</p></div><div className="guide-band-links"><ArrowLink href="/resources/product-guide">Open the variety guide</ArrowLink><ArrowLink href="/contact#regional-team">Find your regional agronomist</ArrowLink></div></section>
+      <SeasonPlanner />
       <section className="production-section">
         <div className="production-visual">
           <Photo
-            name="seed-detail"
-            alt="AI-generated illustrative maize seed detail, not a specific Tocek variety"
+            name="field-sorghum"
+            alt="Macia sorghum field, photographed by Tocek"
           />
           <div className="photo-note">
             THE CARE BEHIND THE CROP
@@ -294,7 +268,7 @@ export default function Home() {
                 className={`editorial-feature feature-${i}`}
                 data-reveal
               >
-                <Photo name={r.image} alt="Illustrative crop photography" />
+                <Photo name={r.image} alt={photoAlt(r.image, r.title)} />
                 <div>
                   <span className="eyebrow">{r.category} / ENQUIRY GUIDE</span>
                   <h3>{r.title}</h3>

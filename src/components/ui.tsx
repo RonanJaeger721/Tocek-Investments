@@ -57,6 +57,11 @@ const illustrated = [
 export function cropSrc(name: string) {
   return `/images/${name}.${illustrated.includes(name) ? "svg" : "webp"}`;
 }
+/** Honest descriptions: client photographs are named, stock and drawings are not. */
+export function photoAlt(name: string, subject: string) {
+  if (name.startsWith("field-")) return `${subject}, photographed by Tocek`;
+  return `${subject}, ${illustrated.includes(name) ? "botanical illustration" : "illustrative crop photography"}`;
+}
 export function Photo({
   name,
   alt,
@@ -99,7 +104,7 @@ export function PageHero({
   title,
   italic,
   description,
-  image = "wheat",
+  image = "field-gloria",
 }: {
   kicker: string;
   title: string;
@@ -112,11 +117,7 @@ export function PageHero({
       <Photo
         name={image}
         alt={
-          image.startsWith("field-")
-            ? "Client-supplied agricultural field photograph"
-            : illustrated.includes(image)
-            ? "Agricultural crop study — botanical illustration"
-            : "Agricultural crop study — illustrative photography"
+          photoAlt(image, "Crop field")
         }
         priority
       />

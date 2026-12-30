@@ -54,7 +54,7 @@ export function EnquiryForm({
     };
   }, [scriptReady, siteKey]);
   const summary = (data: FormData) =>
-    `TOCEK INVESTMENTS — ENQUIRY\nName: ${data.get("name")}\nOrganisation: ${data.get("organisation")}\nCountry: ${data.get("country")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nInterest: ${data.get("interest")}\nCrop / variety: ${data.get("product")}\n\n${data.get("message")}`;
+    `ZADZAMATURA ENQUIRY\nName: ${data.get("name")}\nOrganisation: ${data.get("organisation")}\nCountry: ${data.get("country")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nInterest: ${data.get("interest")}\nCrop / variety: ${data.get("product")}\n\n${data.get("message")}`;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!deliveryEnabled) return;
@@ -117,10 +117,10 @@ export function EnquiryForm({
             <div className="delivery-notice">
               <Phone size={18} />
               <p>
-                Online delivery is being connected. You can prepare and copy
-                your enquiry below, then call{" "}
-                <a href={`tel:${company.phoneHref}`}>{company.phone}</a> to
-                speak to the team. Your details are not submitted.
+                Fill in your details and we will open a ready-written email to
+                our sales team in your own email app, for you to check and send.
+                Prefer to talk? Call{" "}
+                <a href={`tel:${company.phoneHref}`}>{company.phone}</a>.
               </p>
             </div>
           )}
@@ -256,8 +256,20 @@ export function EnquiryForm({
                   <ArrowUpRight size={16} />
                 </button>
               ) : (
+                <>
                 <button
                   className="button"
+                  type="button"
+                  onClick={() => {
+                    if (!form.current?.reportValidity()) return;
+                    const data = new FormData(form.current);
+                    location.href = `mailto:${company.email}?subject=${encodeURIComponent(`Website enquiry: ${data.get("product") || data.get("interest")}`)}&body=${encodeURIComponent(summary(data))}`;
+                  }}
+                >
+                  Open in your email app <ArrowUpRight size={16} />
+                </button>
+                <button
+                  className="button outline"
                   type="button"
                   onClick={async () => {
                     if (!form.current?.reportValidity()) return;
@@ -276,11 +288,12 @@ export function EnquiryForm({
                   {copied ? "Enquiry copied" : "Copy your enquiry"}
                   {copied ? <CheckCircle2 size={16} /> : <Copy size={16} />}
                 </button>
+                </>
               )}
               <span>
                 {deliveryEnabled
                   ? "Secure enquiry · No online payment"
-                  : "No enquiry is sent from this form yet"}
+                  : "Nothing is sent until you press send in your email app"}
               </span>
             </div>
           </form>

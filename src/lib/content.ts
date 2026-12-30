@@ -52,7 +52,7 @@ export const crops: Crop[] = [
     botanical: "Zea mays",
     image: "hero",
     description:
-      "Explore our maize seed portfolio and speak to the team about variety selection, supply and your next growing season.",
+      "Four white maize hybrids, from the earlier ZD 651 to the widely adapted ZS265.",
     source: "Company profile 2024; Zimbabwe Seed Association",
   },
   {
@@ -62,7 +62,7 @@ export const crops: Crop[] = [
     botanical: "Glycine max",
     image: "field-soya",
     description:
-      "Soyabean seed for agricultural production. Request the current variety list, technical information and supply options.",
+      "Bimha is a broad-leafed soyabean with a determinate growth habit, published at 120 to 125 days to maturity.",
     source: "Company profile 2024",
   },
   {
@@ -70,9 +70,9 @@ export const crops: Crop[] = [
     name: "Sugar beans",
     group: "Legumes",
     botanical: "Phaseolus vulgaris",
-    image: "beans",
+    image: "field-gloria",
     description:
-      "Discover sugar bean seed and discuss the information you need for a well-informed product enquiry.",
+      "Two early maturing sugar beans: the biofortified NUA45 and the bushy, rust-tolerant Gloria.",
     source: "Company profile 2024",
   },
   {
@@ -80,9 +80,9 @@ export const crops: Crop[] = [
     name: "Sorghum",
     group: "Cereals",
     botanical: "Sorghum bicolor",
-    image: "sorghum",
+    image: "field-sorghum",
     description:
-      "Part of our small grains portfolio. Contact Tocek for the available sorghum varieties and their verified technical details.",
+      "Macia is a white, early maturing sorghum with excellent milling qualities, ideal for drought-prone areas.",
     source: "Company profile 2024",
   },
   {
@@ -92,7 +92,7 @@ export const crops: Crop[] = [
     botanical: "Helianthus annuus",
     image: "sunflower",
     description:
-      "Explore sunflower seed enquiries and discuss the current offering with the Tocek team.",
+      "Peredovik, a black-seeded sunflower with nodding heads and a published 110 days to maturity.",
     source: "Zimbabwe Seed Association member directory",
   },
   {
@@ -102,7 +102,7 @@ export const crops: Crop[] = [
     botanical: "Cenchrus americanus",
     image: "millet",
     description:
-      "Explore pearl millet seed enquiries within our small grains portfolio. Ask the team for current product information.",
+      "Okashana is a short, early maturing pearl millet with light grey grain and good drought tolerance.",
     source: "Company profile 2024",
   },
   {
@@ -112,7 +112,7 @@ export const crops: Crop[] = [
     botanical: "Arachis hypogaea",
     image: "groundnuts",
     description:
-      "Groundnut seed is part of our crop portfolio. Discuss varieties, packaging and commercial supply with the team.",
+      "Njiva is a short-duration groundnut with two-seeded pods and drought stress tolerance.",
     source: "Company profile 2024",
   },
   {
@@ -122,7 +122,7 @@ export const crops: Crop[] = [
     botanical: "Vigna unguiculata",
     image: "cowpeas",
     description:
-      "Enquire about cowpea seed and request the current product information relevant to your farming requirements.",
+      "Two early cowpeas: the very drought tolerant CBC2 and the upright, semi-bushy IT 18.",
     source: "Company profile 2024",
   },
   {
@@ -132,7 +132,7 @@ export const crops: Crop[] = [
     botanical: "Triticum aestivum",
     image: "field-wheat",
     description:
-      "Wheat seed forms part of the company’s portfolio. Request available variety and supply information.",
+      "Dande is a medium maturing wheat for irrigated winter production, with good milling and baking qualities.",
     source: "Company profile 2024",
   },
   {
@@ -160,6 +160,14 @@ export type Variety = {
   yieldPotential?: string;
   packaging?: string;
   technicalPdf?: string;
+  /** Published seed rate, transcribed from the client brochure. */
+  seedRate?: string;
+  /** Published characteristics, transcribed from the client brochure. */
+  traits?: string[];
+  /** Published days to physiological maturity, used by the season planner. */
+  days?: { min: number; max: number; where?: string }[];
+  /** Only set when the client has identified a photograph of this variety. */
+  photo?: string;
 };
 export const varieties: Variety[] = [
   {
@@ -169,7 +177,17 @@ export const varieties: Variety[] = [
     "description": "White early to medium maturity hybrid with excellent grain quality.",
     "source": "/resources/product-guide",
     "maturity": "120–125 days",
-    "yieldPotential": "Up to 8 t/ha"
+    "yieldPotential": "Up to 8 t/ha",
+    "traits": [
+      "Excellent grain quality",
+      "Very good performer in drought situations"
+    ],
+    "days": [
+      {
+        "min": 120,
+        "max": 125
+      }
+    ]
   },
   {
     "slug": "zd621",
@@ -178,7 +196,17 @@ export const varieties: Variety[] = [
     "description": "White medium maturing hybrid with good drought tolerance and standability.",
     "source": "/resources/product-guide",
     "maturity": "125–130 days",
-    "yieldPotential": "Up to 9.5 t/ha"
+    "yieldPotential": "Up to 9.5 t/ha",
+    "traits": [
+      "Good drought tolerance",
+      "Good standability at up to 65,000 plants per hectare"
+    ],
+    "days": [
+      {
+        "min": 125,
+        "max": 130
+      }
+    ]
   },
   {
     "slug": "zd509",
@@ -187,7 +215,21 @@ export const varieties: Variety[] = [
     "description": "White early to medium maturing hybrid, suitable for grain and green maize production.",
     "source": "/resources/product-guide",
     "maturity": "130–135 days",
-    "yieldPotential": "8–11 t/ha"
+    "yieldPotential": "8–11 t/ha",
+    "traits": [
+      "Good tolerance to major maize diseases",
+      "Good husk cover",
+      "Excellent standability and very good lodging resistance",
+      "Very good tolerance to storage pests",
+      "Good adaptability and drought tolerance",
+      "Suitable for grain and green maize"
+    ],
+    "days": [
+      {
+        "min": 130,
+        "max": 135
+      }
+    ]
   },
   {
     "slug": "zs265",
@@ -196,7 +238,20 @@ export const varieties: Variety[] = [
     "description": "White early to medium maturing hybrid with wide regional adaptation.",
     "source": "/resources/product-guide",
     "maturity": "130–135 days",
-    "yieldPotential": "7–12 t/ha"
+    "yieldPotential": "7–12 t/ha",
+    "traits": [
+      "Top performer in drought-prone areas and low nitrogen soils",
+      "Wide regional adaptation",
+      "Excellent tolerance to MSV and GLS",
+      "Excellent standability at up to 60,000 plants per hectare"
+    ],
+    "photo": "field-maize",
+    "days": [
+      {
+        "min": 130,
+        "max": 135
+      }
+    ]
   },
   {
     "slug": "bimha",
@@ -205,7 +260,20 @@ export const varieties: Variety[] = [
     "description": "Broad-leafed soyabean variety with a determinate growth habit and yellow seeds.",
     "source": "/resources/product-guide",
     "maturity": "120–125 days",
-    "yieldPotential": "Up to 4 t/ha"
+    "yieldPotential": "Up to 4 t/ha",
+    "regions": "All soyabean growing areas",
+    "seedRate": "100 kg/ha",
+    "traits": [
+      "Determinate growth habit",
+      "Yellow seeds with a yellow hilum",
+      "Large seeds, 280 g per 1,000 seeds"
+    ],
+    "days": [
+      {
+        "min": 120,
+        "max": 125
+      }
+    ]
   },
   {
     "slug": "nua45",
@@ -214,16 +282,45 @@ export const varieties: Variety[] = [
     "description": "Very early maturing, large kidney-sized biofortified sugar bean variety.",
     "source": "/resources/product-guide",
     "maturity": "90–95 days",
-    "yieldPotential": "Up to 2.9 t/ha"
+    "yieldPotential": "Up to 2.9 t/ha",
+    "seedRate": "100 kg/ha",
+    "traits": [
+      "Large kidney-sized, biofortified seed",
+      "Contains micronutrients including iron and zinc",
+      "Widely adapted to different agro-ecological environments",
+      "Good canning properties",
+      "Fits crop rotation systems or use as a relay crop"
+    ],
+    "days": [
+      {
+        "min": 90,
+        "max": 95
+      }
+    ]
   },
   {
     "slug": "gloria",
+    "photo": "field-gloria",
     "name": "Gloria",
     "crop": "sugar-beans",
     "description": "Early maturing, semi-determinate bushy bean variety.",
     "source": "/resources/product-guide",
     "maturity": "93 days",
-    "yieldPotential": "Up to 3 t/ha"
+    "yieldPotential": "Up to 3 t/ha",
+    "regions": "Low, medium and high veld",
+    "traits": [
+      "Semi-determinate, bushy type",
+      "Seed size of 44 g per 100 seeds",
+      "Good tolerance to bean rust",
+      "Good tolerance to common bacterial blight",
+      "Swells when cooked"
+    ],
+    "days": [
+      {
+        "min": 93,
+        "max": 93
+      }
+    ]
   },
   {
     "slug": "dande",
@@ -232,7 +329,28 @@ export const varieties: Variety[] = [
     "description": "Medium maturing cultivar suited to irrigated winter wheat production.",
     "source": "/resources/product-guide",
     "maturity": "138 days in the highveld; 108 days in the lowveld",
-    "yieldPotential": "Up to 8 t/ha"
+    "yieldPotential": "Up to 8 t/ha",
+    "regions": "Irrigated winter wheat growing areas",
+    "seedRate": "130 kg/ha",
+    "traits": [
+      "Compact tillering capacity and medium height",
+      "Moderate resistance to leaf rust and powdery mildew",
+      "Good standability",
+      "Good milling and baking qualities"
+    ],
+    "photo": "field-wheat",
+    "days": [
+      {
+        "min": 138,
+        "max": 138,
+        "where": "highveld"
+      },
+      {
+        "min": 108,
+        "max": 108,
+        "where": "lowveld"
+      }
+    ]
   },
   {
     "slug": "okashana",
@@ -240,7 +358,21 @@ export const varieties: Variety[] = [
     "crop": "pearl-millet",
     "description": "Early maturing pearl millet with light grey grain and good drought tolerance.",
     "source": "/resources/product-guide",
-    "maturity": "85–90 days"
+    "maturity": "85–90 days",
+    "seedRate": "5 kg/ha",
+    "traits": [
+      "Short stature, 1.3 m to 1.9 m tall",
+      "2 to 4 effective tillers",
+      "Highly tolerant to downy mildew, smut and ergot",
+      "Compact to semi-compact head",
+      "Good drought tolerance"
+    ],
+    "days": [
+      {
+        "min": 85,
+        "max": 90
+      }
+    ]
   },
   {
     "slug": "macia",
@@ -249,7 +381,21 @@ export const varieties: Variety[] = [
     "description": "White early maturing, dwarf to semi-dwarf sorghum for drought-prone areas.",
     "source": "/resources/product-guide",
     "maturity": "115–120 days",
-    "yieldPotential": "Up to 1 t/ha"
+    "yieldPotential": "Up to 1 t/ha",
+    "regions": "Drought-prone areas",
+    "seedRate": "5 kg/ha",
+    "traits": [
+      "1.2 m to 1.5 m tall and mostly non-tillering",
+      "Moderately tolerant to aphids and common leaf diseases",
+      "Excellent milling qualities"
+    ],
+    "photo": "field-sorghum",
+    "days": [
+      {
+        "min": 115,
+        "max": 120
+      }
+    ]
   },
   {
     "slug": "njiva",
@@ -258,7 +404,19 @@ export const varieties: Variety[] = [
     "description": "Short-duration groundnut with an open growth habit and two-seeded pods.",
     "source": "/resources/product-guide",
     "maturity": "120–130 days",
-    "yieldPotential": "Kernel yield up to 1 t/ha"
+    "yieldPotential": "Kernel yield up to 1 t/ha",
+    "traits": [
+      "Taller stature with a more open growth habit",
+      "Two-seeded pods",
+      "Drought stress tolerance",
+      "Resistant to aphids and grain moth"
+    ],
+    "days": [
+      {
+        "min": 120,
+        "max": 130
+      }
+    ]
   },
   {
     "slug": "cbc2",
@@ -267,7 +425,20 @@ export const varieties: Variety[] = [
     "description": "Very early maturing cowpea variety.",
     "source": "/resources/product-guide",
     "maturity": "75–85 days",
-    "yieldPotential": "1–1.5 t/ha"
+    "yieldPotential": "1–1.5 t/ha",
+    "regions": "Regions III, IV and V",
+    "traits": [
+      "Very drought tolerant",
+      "Good tolerance to scab and ascochyta",
+      "Good tolerance to bacterial blight",
+      "Good tolerance to most viral diseases"
+    ],
+    "days": [
+      {
+        "min": 75,
+        "max": 85
+      }
+    ]
   },
   {
     "slug": "it18",
@@ -276,7 +447,18 @@ export const varieties: Variety[] = [
     "description": "Upright, semi-bushy cowpea variety.",
     "source": "/resources/product-guide",
     "maturity": "88 days",
-    "yieldPotential": "1–1.5 t/ha"
+    "yieldPotential": "1–1.5 t/ha",
+    "regions": "Regions II, III, IV and V",
+    "traits": [
+      "Upright and semi-bushy",
+      "Susceptible to CABMV, scab, ascochyta, bacterial blights and major cowpea diseases"
+    ],
+    "days": [
+      {
+        "min": 88,
+        "max": 88
+      }
+    ]
   },
   {
     "slug": "peredovik",
@@ -284,14 +466,30 @@ export const varieties: Variety[] = [
     "crop": "sunflower",
     "description": "Sunflower with nodding heads at maturity and black seeds.",
     "source": "/resources/product-guide",
-    "maturity": "110 days"
+    "maturity": "110 days",
+    "seedRate": "7 kg/ha",
+    "traits": [
+      "1.7 m to 1.9 m tall",
+      "Resistant to root and stalk lodging",
+      "Seeds hold tightly to the head",
+      "Nodding heads help protect against bird damage",
+      "Oil content of up to 30%",
+      "Suitable as forage in its vegetative state"
+    ],
+    "days": [
+      {
+        "min": 110,
+        "max": 110
+      }
+    ]
   },
   {
     "slug": "katambora",
     "name": "Katambora",
     "crop": "rhodes-grass",
-    "description": "Rhodes grass pasture seed identified by the client.",
-    "source": "/resources/product-guide"
+    "description": "Rhodes grass for pasture and forage. Ask the team for current product information.",
+    "source": "/resources/product-guide",
+    "photo": "field-rhodes"
   }
 ];
 export const nav = [
@@ -347,7 +545,7 @@ export const resourceItems = [
     category: "Planning",
     summary:
       "A practical checklist of information to share when requesting seed availability or a quotation.",
-    image: "hero",
+    image: "field-grain",
     body: [
       "Start with the crop and any variety you already have in mind. If you are still choosing, tell the team that you need the current technical information.",
       "Share the country and district where you intend to grow the crop, your intended planting period and whether the enquiry concerns irrigated or rain-fed production. These details help frame your conversation; they are not a planting recommendation.",
@@ -361,7 +559,7 @@ export const resourceItems = [
     category: "Seed selection",
     summary:
       "The questions to take into a variety discussion, from maturity information to local suitability.",
-    image: "sorghum",
+    image: "field-pods",
     body: [
       "A variety name is the starting point of a discussion. Request the current, official technical sheet for the exact product you are considering.",
       "Ask the team which published characteristics apply to your production context. Maturity, regional suitability and disease tolerance should be checked against the official product information.",
@@ -375,7 +573,7 @@ export const resourceItems = [
     category: "Business",
     summary:
       "Bring a clear picture of your market, organisation and supply requirements to the table.",
-    image: "field-wheat",
+    image: "field-gloria",
     body: [
       "Introduce your organisation, where it operates and the customer groups it serves. Describe your interest in distribution, commercial supply or a specific crop category.",
       "Share the countries and locations relevant to your enquiry. Cross-border supply is subject to confirmation of availability, regulatory requirements and commercial terms.",

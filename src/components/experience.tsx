@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { crops, varieties, resourceItems } from "@/lib/content";
-import { Photo, label, ArrowLink, cropSrc } from "./ui";
+import { Photo, label, ArrowLink, photoAlt } from "./ui";
 import Image from "next/image";
 
 export function ScrollEffects() {
@@ -104,7 +104,7 @@ export function ScrollCue() {
   );
 }
 export function SeedAtlas() {
-  const ids = ["maize", "sorghum", "sunflower", "wheat"];
+  const ids = ["sugar-beans", "sorghum", "soyabeans", "maize"];
   const [active, setActive] = useState(0);
   const crop = crops.find((c) => c.slug === ids[active])!;
   return (
@@ -132,7 +132,7 @@ export function SeedAtlas() {
             <Photo
               key={crop.slug}
               name={crop.image}
-              alt={`${crop.name} field — illustrative crop photography`}
+              alt={photoAlt(crop.image, `${crop.name} field`)}
             />
             <span className="atlas-image-label">
               FIELD STUDY / {crop.botanical.toUpperCase()}
@@ -269,7 +269,7 @@ export function Catalogue() {
             <Link href={`/seeds/${c.slug}`} className="crop-image-link">
               <Photo
                 name={c.image}
-                alt={`${c.name} — ${["soyabeans", "beans", "millet", "groundnuts", "cowpeas", "finger-millet"].includes(c.image) ? "botanical illustration" : "illustrative crop photography"}`}
+                alt={photoAlt(c.image, c.name)}
                 sizes="(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw"
               />
               <span className="circle-arrow">
@@ -322,8 +322,7 @@ export function Catalogue() {
       )}
       <div className="catalogue-footnote">
         <p>
-          Crop imagery and botanical illustrations are illustrative. Product
-          availability and technical specifications are confirmed on enquiry.
+          Some crop images are illustrations. Product availability and technical specifications are confirmed on enquiry.
         </p>
         <ArrowLink href="/contact?interest=Seed%20products">
           Need help choosing?
@@ -374,7 +373,7 @@ export function ResourceBrowser() {
             <Link href={`/resources/${r.slug}`}>
               <Photo
                 name={r.image}
-                alt="Illustrative agricultural crop photography"
+                alt={photoAlt(r.image, r.title)}
               />
               <span className="eyebrow">{r.category} / ENQUIRY GUIDE</span>
               <h2>{r.title}</h2>
