@@ -89,8 +89,8 @@ export default function Home() {
         <Curve fill="var(--ivory)" at="top" />
         <div className="production-visual">
           <Photo
-            name="field-sorghum"
-            alt="Macia sorghum field, photographed by Tocek"
+            name="field-okashana"
+            alt="Harvested Okashana pearl millet drying in a timber store, photographed by Tocek"
           />
         </div>
         <div className="production-copy" data-reveal>

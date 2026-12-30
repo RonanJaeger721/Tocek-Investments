@@ -14,7 +14,7 @@
 
 - The final blue. The current blues are provisional; change `--brand-blue`, `--navy` and `--sky` in `globals.css`.
 - A preferred homepage background, if different.
-- Better photographs for ZS265, Peredovik and Okashana, and any for groundnuts, cowpeas and finger millet. Those crops still use stock images or drawings and are labelled that way.
+- Full-size originals of the brochure photographs, and any photograph of finger millet, which still uses a drawing.
 
 ## Organic edition
 

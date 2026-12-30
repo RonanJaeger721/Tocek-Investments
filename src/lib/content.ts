@@ -256,7 +256,8 @@ export const varieties: Variety[] = [
         "min": 130,
         "max": 135
       }
-    ]
+    ],
+    "field": "field-zs265"
   },
   {
     "slug": "bimha",
@@ -383,7 +384,8 @@ export const varieties: Variety[] = [
         "max": 90
       }
     ],
-    "photo": "variety-okashana"
+    "photo": "variety-okashana",
+    "field": "field-okashana"
   },
   {
     "slug": "macia",
@@ -497,7 +499,8 @@ export const varieties: Variety[] = [
         "max": 110
       }
     ],
-    "photo": "variety-peredovik"
+    "photo": "variety-peredovik",
+    "field": "field-sunflower"
   },
   {
     "slug": "katambora",
