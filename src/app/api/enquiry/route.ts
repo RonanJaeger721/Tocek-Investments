@@ -8,6 +8,8 @@ const allowed = [
   "Seed production",
   "Research collaboration",
   "Media enquiries",
+  "Farmer story",
+  "Careers",
 ];
 export async function POST(req: NextRequest) {
   const json = (error: string, status: number) =>

@@ -21,6 +21,9 @@ import {
   pageInfo,
   news,
   siteUrl,
+  mapsUrl,
+  faqs,
+  cropDays,
 } from "@/lib/content";
 import {
   PageHero,
@@ -35,7 +38,6 @@ import {
 } from "./ui";
 import {
   Catalogue,
-  PresenceMap,
   ResourceBrowser,
   ShareButton,
 } from "./experience";
@@ -43,6 +45,8 @@ import { EnquiryForm } from "./enquiry-form";
 import { VarietyGuide, RegionalTeam } from "./field-guide";
 import { Curve } from "./ribbon";
 import { SeasonPlanner } from "./season-planner";
+import { TopSellers } from "./home-sections";
+import { CareersIntro, FaqList, MediaGallery, RegionMap, StockistList } from "./more-pages";
 
 const deliveryEnabled = () =>
   !!(
@@ -106,13 +110,11 @@ function ContactDetails() {
         <MapPin size={19} />
         <div>
           <span>FIND US</span>
-          <p>{company.address}</p>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Plot K Observatory Farm Glenara Road Mount Hampden Harare Zimbabwe")}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open location search <ArrowUpRight size={13} />
+          <a className="contact-map" href={mapsUrl} target="_blank" rel="noreferrer">
+            {company.address}
+          </a>
+          <a href={mapsUrl} target="_blank" rel="noreferrer">
+            Open in Google Maps <ArrowUpRight size={13} />
           </a>
         </div>
       </div>
@@ -196,6 +198,7 @@ function About() {
           </p>
           <ArrowLink href="/solutions">Our solutions</ArrowLink>
           <ArrowLink href="/about/our-values">Our values</ArrowLink>
+          <ArrowLink href="/about/our-team">Our field team</ArrowLink>
         </div>
       </section>
       <PartnershipCTA />
@@ -558,42 +561,25 @@ function Global() {
       <PageHero
         kicker="Global presence"
         title="Zimbabwean roots."
-        italic="An international outlook."
-        description="Developing agricultural relationships beyond borders, with a clear starting point in Zimbabwe."
+        italic="Five countries."
+        description="Zadzamatura is at home in Zimbabwe and present in Mozambique, Botswana, Zambia and Rwanda."
         image="field-gloria"
       />
       <section className="global-page">
-        <Curve fill="var(--ivory)" at="top" />
-        <Curve fill="var(--ivory)" mirror />
+        <Curve fill="var(--page)" at="top" />
+        <Curve fill="var(--page)" mirror />
         <div className="container">
-          {label("Our presence")}
           <h2>
-            One confirmed base.
-            <br />
-            <em>Open to wider conversations.</em>
+            Where <em>we are.</em>
           </h2>
-          <PresenceMap />
+          <RegionMap />
         </div>
       </section>
-      <Intro
-        kicker="Connect across borders"
-        title="Let’s understand your market."
-        image="field-gloria"
-      >
-        <p className="lead">
-          Tocek is developing its international business relationships and
-          partnerships.
-        </p>
+      <Intro kicker="Connect across borders" title="Let’s understand your market." image="field-sorghum">
+        <p className="lead">Growing in one of these countries, or supplying farmers who do? Talk to us.</p>
         <p>
-          To explore a relationship with Tocek, share your country,
-          organisation, crop interests and proposed scope. Operating presence,
-          distribution arrangements and partner locations are confirmed
-          individually.
-        </p>
-        <p>
-          International enquiries do not imply that Tocek has an office or
-          registered company in your country. Supply and partnerships are
-          subject to direct discussion and applicable requirements.
+          Share your country, organisation, the crops you are interested in and the quantities you have in mind. Our
+          Harare team will confirm seed availability, registration requirements and supply terms for your country.
         </p>
         <ArrowLink href="/partnerships">Explore a partnership</ArrowLink>
       </Intro>
@@ -685,7 +671,7 @@ function Contact() {
           },
           {
             q: "Do you handle international enquiries?",
-            a: "We welcome international business conversations. Share your country and organisation so the team can discuss your specific requirements. Enquiry availability does not imply an overseas office or confirmed supply arrangement.",
+            a: "We welcome international business conversations. Share your country and organisation so the team can discuss your specific requirements. We are present in Zimbabwe, Mozambique, Botswana, Zambia and Rwanda.",
           },
           {
             q: "Where can I get technical seed information?",
@@ -733,7 +719,13 @@ function CropPage({ slug }: { slug: string }) {
         description={c.description}
         image={c.image}
         portrait
-      />
+      >
+        {cropDays(c.slug) && (
+          <div className="days-hero">
+            <b>{cropDays(c.slug)}</b> days to maturity
+          </div>
+        )}
+      </PageHero>
       <div className="container">
         <Breadcrumb
           items={[
@@ -751,6 +743,13 @@ function CropPage({ slug }: { slug: string }) {
             at <em>{c.name.toLowerCase()}.</em>
           </h2>
           <p className="botanical">{c.botanical}</p>
+          {c.image === "finger-millet-photo" && (
+            <p className="photo-credit">
+              Photo: Pete Lewis/Department for International Development,{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:A_handful_of_hope_in_Gulu,_northern_Uganda_(6721454911).jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>,{" "}
+              <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>, cropped.
+            </p>
+          )}
         </div>
         <div>
           <p className="lead">Tell us about your crop requirements.</p>
@@ -772,9 +771,9 @@ function CropPage({ slug }: { slug: string }) {
           <h2>Explore the variety.</h2>
           {vs.map((v) => (
             <Link key={v.slug} href={`/seeds/${c.slug}/${v.slug}`}>
-              <Image src={cropSrc(v.photo || c.image)} alt="" width={120} height={150} />
+              <Image className={v.photo?.startsWith("pack-") ? "is-pack" : ""} src={cropSrc(v.photo || c.image)} alt="" width={180} height={225} quality={90} />
               <h3>{v.name}</h3>
-              <p>{v.description}{v.maturity && <small>Maturity: {v.maturity}</small>}</p>
+              <p>{v.maturity && <b className="days-line">{v.maturity} to maturity</b>}{v.description}</p>
               <ArrowUpRight size={24} />
             </Link>
           ))}
@@ -816,16 +815,15 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
   if (!v || !c) return notFound();
   const specs = [
     ["Seed type", v.seedType],
-    ["Maturity", v.maturity],
     ["Suitable regions", v.regions],
     ["Yield potential", v.yieldPotential],
     ["Seed rate", v.seedRate],
-    ["Packaging", v.packaging],
+    ["Pack sizes", v.packaging],
   ].filter(([, value]) => value);
   return (
     <>
       <section className="variety-hero">
-        <Curve fill="var(--ivory)" />
+        <Curve fill="var(--page)" />
         <div className="container">
           <Breadcrumb
             items={[
@@ -841,13 +839,25 @@ function VarietyPage({ crop, slug }: { crop: string; slug: string }) {
                 name={v.photo || c.image}
                 alt={photoAlt(v.photo || c.image, `${v.name} ${c.name.toLowerCase()}`)}
               />
-              {v.field && (
+              {v.pack && v.pack !== v.photo && (
+                <Image className="variety-pack" src={cropSrc(v.pack)} alt={`${v.name} seed pack`} width={700} height={1000} sizes="(max-width: 760px) 40vw, 20vw" quality={90} />
+              )}
+              {v.field && !v.pack && (
                 <Photo className="variety-field" name={v.field} alt={photoAlt(v.field, `${c.name} in the field`)} />
               )}
             </div>
             <div>
               <span className="eyebrow">{c.name} / ZADZAMATURA</span>
               <h1>{v.name}</h1>
+              {v.days && (
+                <ul className="days-hero">
+                  {v.days.map((d) => (
+                    <li key={d.where || "all"}>
+                      <b>{d.min === d.max ? d.min : `${d.min}–${d.max}`}</b> days to maturity{d.where && `, ${d.where}`}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="lead">{v.description}</p>
               {specs.length > 0 && (
                 <dl>
@@ -1237,6 +1247,66 @@ function Privacy() {
 }
 export function ContentPage({ path }: { path: string }) {
   if (path === "/resources/product-guide") return <><PageHero kicker="Seed selection / Variety guide" title="A closer look." italic="A clearer choice." description="Explore our seed varieties, published maturity information and product characteristics, then speak with the team about your field." image="field-gloria"/><VarietyGuide/><SeasonPlanner/><RegionalTeam/><PartnershipCTA/></>;
+  if (path === "/top-sellers")
+    return (
+      <>
+        <PageHero kicker="Products" title="Top selling" italic="products." description="The packs farmers ask for, photographed as you will find them on the shelf." image="field-sorghum" />
+        <TopSellers page />
+        <section className="container simple-callout">
+          <h2>Need a bigger quantity?</h2>
+          <ButtonLink href="/contact?interest=Bulk%20orders">Request a bulk quotation</ButtonLink>
+        </section>
+        <PartnershipCTA />
+      </>
+    );
+  if (path === "/stockists")
+    return (
+      <>
+        <PageHero kicker="Our stockists" title="Find our seed" italic="near you." description="Zadzamatura seed reaches farmers through agricultural retailers around Zimbabwe." image="field-sunflower" />
+        <StockistList />
+        <PartnershipCTA />
+      </>
+    );
+  if (path === "/about/our-team")
+    return (
+      <>
+        <PageHero kicker="Our field team" title="Someone who knows" italic="your region." description="Our sales agronomists work where you farm. Choose your region and call them directly." image="field-soya" />
+        <RegionalTeam />
+        <PartnershipCTA />
+      </>
+    );
+  if (path === "/careers")
+    return (
+      <>
+        <PageHero kicker="Careers" title="Work that starts" italic="with a seed." description="Agronomy, production, processing and research, rooted in Zimbabwe." image="field-wheat" />
+        <CareersIntro />
+      </>
+    );
+  if (path === "/media")
+    return (
+      <>
+        <PageHero kicker="Media" title="From the field" italic="and our events." description="Photographs of our crops, our seed and the people we meet." image="field-harvest" />
+        <MediaGallery />
+        <PartnershipCTA />
+      </>
+    );
+  if (path === "/faq")
+    return (
+      <>
+        <PageHero kicker="FAQ" title="Farmers ask." italic="We answer." description="Maturity, dry areas, pack sizes, where to buy and more." image="field-gloria" />
+        <FaqList />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }),
+          }}
+        />
+      </>
+    );
   if (path === "/about") return <About />;
   if (path === "/about/our-story") return <Story />;
   if (path === "/about/our-values") return <Values />;

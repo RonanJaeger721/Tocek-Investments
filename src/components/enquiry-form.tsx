@@ -190,6 +190,8 @@ export function EnquiryForm({
                     "Seed production",
                     "Research collaboration",
                     "Media enquiries",
+                    "Farmer story",
+                    "Careers",
                   ].map((i) => (
                     <option key={i}>{i}</option>
                   ))}

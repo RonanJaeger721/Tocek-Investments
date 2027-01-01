@@ -2,15 +2,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { company, nav } from "@/lib/content";
+import { ArrowUpRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { company, mapsUrl, nav } from "@/lib/content";
 import { Curve } from "./ribbon";
+import { ThemeToggle } from "./theme-toggle";
 
+/** The full client lockup: ribbon, tagline and Tocek Seeds. One version for light surfaces, one for dark. */
 export function Wordmark() {
   return (
-    <span className="wordmark wordmark-zadzamatura">
-      <img className="official-brand-logo" src="/images/zadzamatura-ribbon-clear.png" width="1041" height="327" alt="Zadzamatura" />
-      <span className="corporate-endorsement">BY TOCEK INVESTMENTS</span>
+    <span className="wordmark lockup">
+      <img className="lockup-colour" src="/images/zadzamatura-lockup-colour.png" width="1041" height="911" alt="Zadzamatura, The Winning Seed and Chemicals, Tocek Seeds" />
+      <img className="lockup-reversed" src="/images/zadzamatura-lockup-reversed.png" width="1041" height="911" alt="" />
     </span>
   );
 }
@@ -142,6 +144,7 @@ export function Navigation() {
             </div>
           ))}
         </nav>
+        <ThemeToggle />
         <Link href="/contact" className="nav-contact">
           Get in touch <ArrowUpRight size={15} />
         </Link>
@@ -163,10 +166,10 @@ export function Navigation() {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          {nav.map((item, i) => (
+          {nav.map((item) => (
             <div key={item.href}>
               <Link href={item.href} onClick={close}>
-                <span className="menu-num">0{i + 1}</span>
+                
                 {item.label}
                 <ArrowUpRight size={20} />
               </Link>
@@ -184,7 +187,7 @@ export function Navigation() {
           <Link href="/contact" onClick={close}>
             Contact <ArrowUpRight size={20} />
           </Link>
-          <small>ROOTED IN ZIMBABWE. LOOKING BEYOND.</small>
+          <ThemeToggle withLabel />
         </nav>
       )}
     </header>
@@ -203,8 +206,10 @@ export function Footer() {
         <div>
           <h3>Discover</h3>
           <Link href="/about">About Zadzamatura</Link>
-          <Link href="/solutions">Our solutions</Link>
           <Link href="/seeds">Seed portfolio</Link>
+          <Link href="/top-sellers">Top selling products</Link>
+          <Link href="/stockists">Our stockists</Link>
+          <Link href="/solutions">Our solutions</Link>
           <Link href="/research">Research & innovation</Link>
         </div>
         <div>
@@ -213,7 +218,10 @@ export function Footer() {
           <Link href="/partnerships">Partnerships</Link>
           <Link href="/resources">Farmer resources</Link>
           <Link href="/resources/product-guide">Variety guide</Link>
+          <Link href="/media">Media</Link>
           <Link href="/insights">Insights & news</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/careers">Careers</Link>
         </div>
         <div className="footer-address">
           <h3>Let’s grow together</h3>
@@ -221,7 +229,13 @@ export function Footer() {
             {company.phone}
             <ArrowUpRight size={13} />
           </a>
-          <p>{company.address}</p>
+          <a className="footer-map" href={mapsUrl} target="_blank" rel="noreferrer">
+            <MapPin size={18} aria-hidden="true" />
+            <span>
+              {company.address}
+              <b>Open in Google Maps</b>
+            </span>
+          </a>
           <Link href="/contact">
             Make an enquiry <ArrowUpRight size={14} />
           </Link>

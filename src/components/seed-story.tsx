@@ -63,7 +63,7 @@ export function SeedStory() {
   };
   return (
     <section className="story" ref={root} aria-labelledby="seed-story-title">
-      <Curve fill="var(--ivory)" at="top" />
+      <Curve fill="var(--page)" at="top" />
       <div className="story-stage">
         <div className="story-copy">
           {label("From seed to harvest")}
@@ -89,7 +89,7 @@ export function SeedStory() {
         <div className="story-frames">
           {steps.map((s) => (
             <figure className="story-frame" key={s.stage}>
-              <Image src={cropSrc(s.image)} alt={s.alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={85} style={{ objectPosition: s.position }} />
+              <Image src={cropSrc(s.image)} alt={s.alt} fill sizes="(max-width: 900px) 100vw, 58vw" quality={90} style={{ objectPosition: s.position }} />
               <figcaption>
                 <span>{s.stage}</span>
                 {s.title}

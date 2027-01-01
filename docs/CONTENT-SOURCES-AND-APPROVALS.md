@@ -6,7 +6,7 @@
 
 Used: company legal name, Zimbabwean identity, historical formation in 2009, seed production through contracted growers, processing, packing, distribution, agrochemicals, research and demonstration activities, crop portfolio, supplied business phone and Mount Hampden address, and the Zadzamatura logo.
 
-Withheld: all director names and biographies, management appointments, historical crop volumes, market share claims, facilities capacity figures, partner names/logos, future country targets and historical Zambia operations as a current claim. No deceased person appears as an active leader.
+Withheld: all director names and biographies, management appointments, historical crop volumes, market share claims, facilities capacity figures, partner names/logos, future country targets. The current country list (Mozambique, Botswana, Zambia, Rwanda) came from Ayanda on 1 January 2027. No deceased person appears as an active leader.
 
 ## Additional primary sources
 

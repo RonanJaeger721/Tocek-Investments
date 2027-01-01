@@ -127,7 +127,7 @@ export function CropWheel() {
           </div>
         </div>
       </div>
-      <Curve fill="var(--ivory)" mirror />
+      <Curve fill="var(--page)" mirror />
     </section>
   );
 }

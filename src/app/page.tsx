@@ -4,60 +4,23 @@ import { ArrowUpRight } from "lucide-react";
 import {
   Photo,
   ArrowLink,
-  ButtonLink,
   label,
   PartnershipCTA,
   photoAlt,
 } from "@/components/ui";
-import { ScrollCue } from "@/components/experience";
+import { Cover } from "@/components/cover";
+import { FarmerVoices, TopSellers, WhyUs } from "@/components/home-sections";
 import { CropWheel } from "@/components/crop-wheel";
 import { Curve, VarietyRibbon } from "@/components/ribbon";
 import { RegionalTeam } from "@/components/field-guide";
 import { resourceItems } from "@/lib/content";
 import { SeedStory } from "@/components/seed-story";
-import { LivingField } from "@/components/living-field";
 import { SeasonPlanner } from "@/components/season-planner";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
-      <section className="home-hero">
-        <LivingField />
-        <div className="hero-topline">
-          <span>ROOTED IN ZIMBABWE</span>
-          <span>AGRICULTURE / INNOVATION / PARTNERSHIPS</span>
-        </div>
-        <div className="container hero-content">
-          <div className="hero-kicker">
-            <span /> ZADZAMATURA · BY TOCEK INVESTMENTS
-          </div>
-          <h1>
-            <span>A seed company</span>
-            <span>
-              built around <em>farmers.</em>
-            </span>
-          </h1>
-          <div className="hero-bottom">
-            <div>
-              <p>
-                Growing possibilities. Beyond borders.
-                <br />
-                From the first seed to the next harvest.
-              </p>
-              <div className="hero-actions">
-                <ButtonLink href="/seeds">Explore our seeds</ButtonLink>
-                <ArrowLink href="/about" light>
-                  Discover Zadzamatura
-                </ArrowLink>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="container hero-foot">
-          <ScrollCue />
-        </div>
-        <Curve fill="var(--ivory)" />
-      </section>
+      <Cover />
       <section className="introduction container" id="introduction">
         <div className="intro-heading" data-reveal>
           {label("Where it begins")}
@@ -81,12 +44,14 @@ export default function Home() {
           <ArrowLink href="/about">Get to know Zadzamatura</ArrowLink>
         </div>
       </section>
+      <WhyUs />
+      <TopSellers />
       <VarietyRibbon />
       <SeedStory />
       <CropWheel />
       <SeasonPlanner />
       <section className="production-section">
-        <Curve fill="var(--ivory)" at="top" />
+        <Curve fill="var(--page)" at="top" />
         <div className="production-visual">
           <Photo
             name="field-okashana"
@@ -126,7 +91,7 @@ export default function Home() {
             Explore our capabilities
           </ArrowLink>
         </div>
-        <Curve fill="var(--ivory)" mirror />
+        <Curve fill="var(--page)" mirror />
       </section>
       <section className="research-section container">
         <div className="research-title" data-reveal>
@@ -154,28 +119,7 @@ export default function Home() {
         </div>
       </section>
       <RegionalTeam />
-      <section className="field-feature">
-        <Photo
-          name="field-harvest"
-          alt="A mature crop field photographed by Tocek"
-        />
-        <div className="field-feature-content" data-reveal>
-          <span className="eyebrow">THE REASON WE GROW</span>
-          <h2>
-            Because every field
-            <br />
-            holds <em>a possibility.</em>
-          </h2>
-          <p>
-            For farmers. For communities.
-            <br />
-            For the seasons still to come.
-          </p>
-        </div>
-        <span className="image-caption">
-          FROM THE FIELD · TOCEK PHOTOGRAPHY
-        </span>
-      </section>
+      <FarmerVoices />
       <section className="audiences container">
         <div className="audience-visual">
           <Photo

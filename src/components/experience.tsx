@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowUpRight,
   ArrowRight,
   Check,
@@ -11,9 +10,8 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { crops, varieties, resourceItems } from "@/lib/content";
+import { cropDays, crops, varieties, resourceItems } from "@/lib/content";
 import { Photo, label, ArrowLink, photoAlt } from "./ui";
-import Image from "next/image";
 
 export function ScrollEffects() {
   const path = usePathname();
@@ -93,14 +91,6 @@ export function ScrollEffects() {
   }, [path]);
   return null;
 }
-export function ScrollCue() {
-  return (
-    <a href="#introduction" className="scroll-cue">
-      <span>Discover what grows ahead</span>
-      <ArrowDown size={16} />
-    </a>
-  );
-}
 export function Catalogue() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All crops");
@@ -172,6 +162,11 @@ export function Catalogue() {
             <h2>
               <Link href={`/seeds/${c.slug}`}>{c.name}</Link>
             </h2>
+            {cropDays(c.slug) && (
+              <p className="days-first">
+                <b>{cropDays(c.slug)} days</b> to maturity
+              </p>
+            )}
             <p>{c.description}</p>
             {varieties
               .filter(
@@ -188,6 +183,7 @@ export function Catalogue() {
                   href={`/seeds/${v.crop}/${v.slug}`}
                 >
                   {v.name}
+                  {v.days && <small>{[...new Set([Math.min(...v.days.map((d) => d.min)), Math.max(...v.days.map((d) => d.max))])].join("–")} days</small>}
                   <ArrowUpRight size={12} />
                 </Link>
               ))}
@@ -210,9 +206,6 @@ export function Catalogue() {
         </div>
       )}
       <div className="catalogue-footnote">
-        <p>
-          Some crop images are illustrations. Product availability and technical specifications are confirmed on enquiry.
-        </p>
         <ArrowLink href="/contact?interest=Seed%20products">
           Need help choosing?
         </ArrowLink>
@@ -316,50 +309,5 @@ export function ShareButton() {
       {copied ? <Check size={16} /> : <Share2 size={16} />}{" "}
       {copied ? "Link copied" : "Share this guide"}
     </button>
-  );
-}
-export function PresenceMap() {
-  const [focus, setFocus] = useState(false);
-  return (
-    <div className="presence-map">
-      <div className={`world-map ${focus ? "focused" : ""}`}>
-        <Image
-          src="/images/world.svg"
-          width={1000}
-          height={500}
-          alt="World map highlighting Zimbabwe as Tocek’s confirmed operating base"
-        />
-        <button
-          className="map-pin"
-          aria-label="Explore our Zimbabwe base"
-          aria-pressed={focus}
-          onClick={() => setFocus(!focus)}
-        >
-          <span />
-          <b>Zimbabwe</b>
-        </button>
-      </div>
-      <div className="map-toolbar">
-        <span>
-          <i /> CONFIRMED OPERATING BASE
-        </span>
-        <button onClick={() => setFocus(!focus)}>
-          {focus ? "View the world" : "Focus on Zimbabwe"}
-          <ArrowUpRight size={14} />
-        </button>
-      </div>
-      <div className="map-location" aria-live="polite">
-        <span className="eyebrow">01 / ZIMBABWE</span>
-        <h3>Rooted in Harare.</h3>
-        <p>
-          Mount Hampden is home to Tocek’s Zimbabwean seed business. For
-          cross-border supply and partnership discussions, connect with our
-          team.
-        </p>
-        <ArrowLink href="/contact?interest=International%20partnerships">
-          International enquiries
-        </ArrowLink>
-      </div>
-    </div>
   );
 }

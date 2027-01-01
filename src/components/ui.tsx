@@ -47,22 +47,16 @@ export const label = (text: string) => (
     {text}
   </span>
 );
-const illustrated = [
-  "soyabeans",
-  "beans",
-  "millet",
-  "groundnuts",
-  "cowpeas",
-  "finger-millet",
-];
 export function cropSrc(name: string) {
-  return `/images/${name}.${illustrated.includes(name) ? "svg" : "webp"}`;
+  return `/images/${name}.webp`;
 }
-/** Honest descriptions: client photographs are named, stock and drawings are not. */
+/** Honest descriptions: client photographs are named, stock and generated ones are not. */
 export function photoAlt(name: string, subject: string) {
+  if (name.startsWith("pack-")) return `${subject} seed pack`;
   if (name.startsWith("variety-")) return `${subject}, from the Zadzamatura brochure`;
   if (name.startsWith("field-")) return `${subject}, photographed by Tocek`;
-  return `${subject}, ${illustrated.includes(name) ? "botanical illustration" : "illustrative crop photography"}`;
+  if (name === "finger-millet-photo") return "Two hands holding harvested heads of finger millet";
+  return `${subject}, illustrative crop photography`;
 }
 export function Photo({
   name,
@@ -77,12 +71,10 @@ export function Photo({
   priority?: boolean;
   sizes?: string;
 }) {
-  const generated = ["seed-detail", "new-growth", "crop-still-life"].includes(
-    name,
-  );
+  const generated = name === "crop-still-life";
   return (
     <div
-      className={`photo ${generated ? "concept-photo" : ""} ${className}`}
+      className={`photo ${generated ? "concept-photo" : ""} ${name.startsWith("pack-") ? "is-pack" : ""} ${className}`}
       data-reveal={priority ? undefined : "image"}
     >
       <Image
@@ -91,7 +83,7 @@ export function Photo({
         fill
         sizes={sizes}
         preload={priority}
-        quality={85}
+        quality={90}
       />
       {generated && (
         <span className="illustration-credit">
@@ -108,7 +100,9 @@ export function PageHero({
   description,
   image = "field-gloria",
   portrait = false,
+  children,
 }: {
+  children?: ReactNode;
   portrait?: boolean;
   kicker: string;
   title: string;
@@ -137,16 +131,17 @@ export function PageHero({
             </>
           )}
         </h1>
+        {children}
         <p>{description}</p>
       </div>
-      <Curve fill="var(--ivory)" />
+      <Curve fill="var(--page)" />
     </section>
   );
 }
 export function PartnershipCTA() {
   return (
     <section className="partnership-cta">
-      <Curve fill="var(--ivory)" at="top" mirror />
+      <Curve fill="var(--page)" at="top" mirror />
       <div className="container">
         <div>
           {label("The next chapter")}

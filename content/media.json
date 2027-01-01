@@ -1,0 +1,22 @@
+{
+  "albums": [
+    {
+      "title": "In the field",
+      "photos": [
+        { "image": "field-sorghum", "caption": "Macia sorghum" },
+        { "image": "field-gloria", "caption": "Gloria sugar beans" },
+        { "image": "field-zs265", "caption": "ZS265 maize" },
+        { "image": "field-sunflower", "caption": "Young Peredovik sunflower" },
+        { "image": "field-harvest", "caption": "Ripe wheat" },
+        { "image": "field-okashana", "caption": "Harvested Okashana pearl millet" },
+        { "image": "field-soya-pods", "caption": "Soya bean pods filling" },
+        { "image": "field-wheat", "caption": "Dande wheat" },
+        { "image": "field-rhodes", "caption": "Katambora Rhodes grass" }
+      ]
+    },
+    { "title": "Community outreach", "photos": [] },
+    { "title": "Prize giving", "photos": [] },
+    { "title": "ZITF", "note": "Zimbabwe International Trade Fair, Bulawayo", "photos": [] },
+    { "title": "ADMA", "note": "ADMA Agrishow, Harare", "photos": [] }
+  ]
+}

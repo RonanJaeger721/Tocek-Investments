@@ -19,7 +19,7 @@ export function VarietyGuide() {
       <div className="guide-rail" role="group" aria-label="Choose a crop">{crops.filter(c => varieties.some(v => v.crop === c.slug)).map(c => <button key={c.slug} aria-pressed={selected === c.slug} onClick={() => {setSelected(c.slug);setQuery("");}}>{c.name}<ArrowUpRight size={16}/></button>)}</div>
       <div className="guide-content">
         <div className="guide-crop-head"><div><span className="eyebrow">{crop.group} / {crop.botanical}</span><h3>{crop.name}</h3></div><label className="searchbox"><Search size={17}/><span className="sr-only">Search within selected crop</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a variety"/></label></div>
-        <div aria-live="polite" className="guide-results">{matches.length ? matches.map(v => <article className={`guide-variety ${v.photo ? "has-photo" : ""}`} key={v.slug}>{v.photo && <Image className="guide-photo" src={cropSrc(v.photo)} alt={`${v.name} ${crop.name.toLowerCase()}`} width={150} height={190}/>}<div><span className="eyebrow">ZADZAMATURA / {crop.name}</span><h4>{v.name}</h4><p>{v.description}</p></div><dl>{v.maturity && <div><dt>Physiological maturity</dt><dd>{v.maturity}</dd></div>}{v.yieldPotential && <div><dt>Published yield potential</dt><dd>{v.yieldPotential}</dd></div>}{v.seedRate && <div><dt>Published seed rate</dt><dd>{v.seedRate}</dd></div>}{v.regions && <div><dt>Recommended for</dt><dd>{v.regions}</dd></div>}</dl>{v.traits && <ul className="guide-traits">{v.traits.map(t => <li key={t}>{t}</li>)}</ul>}<Link className="arrow-link" href={`/seeds/${v.crop}/${v.slug}`}>Explore {v.name}<ArrowUpRight size={17}/></Link></article>) : <p>No matching variety. Try another name or choose a different crop.</p>}</div>
+        <div aria-live="polite" className="guide-results">{matches.length ? matches.map(v => <article className={`guide-variety ${v.photo ? "has-photo" : ""}`} key={v.slug}>{v.photo && <Image className={`guide-photo ${v.photo.startsWith("pack-") ? "is-pack" : ""}`} src={cropSrc(v.photo)} alt={`${v.name} ${crop.name.toLowerCase()}`} width={150} height={190}/>}<div><span className="eyebrow">ZADZAMATURA / {crop.name}</span><h4>{v.name}</h4>{v.maturity && <p className="days-first"><b>{v.maturity}</b> to maturity</p>}<p>{v.description}</p></div><dl>{v.yieldPotential && <div><dt>Published yield potential</dt><dd>{v.yieldPotential}</dd></div>}{v.seedRate && <div><dt>Published seed rate</dt><dd>{v.seedRate}</dd></div>}{v.regions && <div><dt>Recommended for</dt><dd>{v.regions}</dd></div>}</dl>{v.traits && <ul className="guide-traits">{v.traits.map(t => <li key={t}>{t}</li>)}</ul>}<Link className="arrow-link" href={`/seeds/${v.crop}/${v.slug}`}>Explore {v.name}<ArrowUpRight size={17}/></Link></article>) : <p>No matching variety. Try another name or choose a different crop.</p>}</div>
         <p className="guide-source">Source: Zadzamatura product brochure and crop information. Published yield potential is not a guarantee. Confirm current specifications, local suitability and availability with the agronomy team.</p>
       </div>
     </div>
@@ -41,7 +41,7 @@ export function RegionalTeam() {
   const person = team.find((p) => p.region === region)!;
   return (
     <section className="regional" id="regional-team">
-      <Curve fill="var(--ivory)" at="top" />
+      <Curve fill="var(--page)" at="top" />
       <div className="container regional-layout">
         <div className="regional-copy">
           <div data-reveal>
@@ -88,7 +88,7 @@ export function RegionalTeam() {
           </g>
         </svg>
       </div>
-      <Curve fill="var(--ivory)" mirror />
+      <Curve fill="var(--page)" mirror />
     </section>
   );
 }

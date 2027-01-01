@@ -1,0 +1,74 @@
+/* Light and dark values for every surface and text colour the page uses.
+   The choice is stored per visitor; see ThemeToggle in navigation.tsx. */
+:root {
+  color-scheme: light;
+  --page: #f5f7fb;
+  --nav: rgba(255, 255, 255, .96);
+  --blue-text: #0a70b0;
+  --s-d5d9c9: #d5d9c9;
+  --s-d6c99c: #d6c99c;
+  --s-edf1f7: #edf1f7;
+  --s-e4e9dc: #e4e9dc;
+  --s-e6ebf4: #e6ebf4;
+  --s-eaeff7: #eaeff7;
+  --s-e9eef6: #e9eef6;
+  --s-e0e6d7: #e0e6d7;
+  --s-f9fbff: #f9fbff;
+  --s-f5e3db: #f5e3db;
+  --s-e7edf5: #e7edf5;
+  --s-dfeaf3: #dfeaf3;
+  --s-f3ead3: #f3ead3;
+  --s-fff: #fff;
+  --s-e4f1fa: #e4f1fa;
+  --s-e2e9f1: #e2e9f1;
+  --s-d9d2b4: #d9d2b4;
+  --s-dcedf8: #dcedf8;
+  --s-dfead0: #dfead0;
+  --t-597b4d: #597b4d;
+  --t-718363: #718363;
+  --t-783421: #783421;
+  --t-2c2a1d: #2c2a1d;
+  --t-57523d: #57523d;
+  --t-6a644b: #6a644b;
+  --t-2d6324: #2d6324;
+  --t-3d5266: #3d5266;
+  --t-46543d: #46543d;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c151d;
+  --nav: rgba(18, 30, 41, .97);
+  --blue-text: #7cc4f2;
+  --ink: #e6edf4;
+  --muted: #a9b8c6;
+  --line: #2b3b4a;
+  --cta: #1b2a1c;
+  --s-d5d9c9: #353929;
+  --s-d6c99c: #47412e;
+  --s-edf1f7: #1e232c;
+  --s-e4e9dc: #2c3224;
+  --s-e6ebf4: #1f252e;
+  --s-eaeff7: #1d232e;
+  --s-e9eef6: #1e242e;
+  --s-e0e6d7: #2e3325;
+  --s-f9fbff: #161d2c;
+  --s-f5e3db: #34241d;
+  --s-e7edf5: #1e252e;
+  --s-dfeaf3: #1f2931;
+  --s-f3ead3: #37301e;
+  --s-fff: #16232f;
+  --s-e4f1fa: #192833;
+  --s-e2e9f1: #21282f;
+  --s-d9d2b4: #3e3b2d;
+  --s-dcedf8: #1b2b35;
+  --s-dfead0: #2e3524;
+  --t-597b4d: #c6d8c0;
+  --t-718363: #cbd3c5;
+  --t-783421: #deaa9c;
+  --t-2c2a1d: #d6d4c2;
+  --t-57523d: #d5d2c3;
+  --t-6a644b: #d5d1c3;
+  --t-2d6324: #a7dc9e;
+  --t-3d5266: #acbdcd;
+  --t-46543d: #cad4c4;
+}

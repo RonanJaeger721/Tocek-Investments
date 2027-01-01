@@ -33,6 +33,9 @@ export const news = (newsData as NewsArticle[])
   .filter((a) => a.approved && a.slug && a.publishedAt && a.body.length > 0)
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 export const company = companyData;
+/** The company's own Google Maps listing, so one tap opens directions. */
+export const mapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=TOCEK%20INVESTMENTS%20-%20ZADZAMATURA&query_place_id=ChIJmR7EQ6yrMRkRS7geOY9Ye2M";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://tocek-investments.vercel.app";
 export type Crop = {
@@ -82,7 +85,7 @@ export const crops: Crop[] = [
     botanical: "Sorghum bicolor",
     image: "field-sorghum",
     description:
-      "Macia is a white, early maturing sorghum with excellent milling qualities, ideal for drought-prone areas.",
+      "Macia is a white, early maturing sorghum with excellent milling qualities, ideal for drought-prone areas. SV4 is also available.",
     source: "Company profile 2024",
   },
   {
@@ -140,7 +143,7 @@ export const crops: Crop[] = [
     name: "Finger millet",
     group: "Cereals",
     botanical: "Eleusine coracana",
-    image: "finger-millet",
+    image: "finger-millet-photo",
     description:
       "A small grain crop in our portfolio. Speak to the team about the current seed offering.",
     source: "Company profile 2024",
@@ -168,6 +171,8 @@ export type Variety = {
   days?: { min: number; max: number; where?: string }[];
   /** A photograph of this variety, from the client or their brochure. */
   photo?: string;
+  /** The pack on the shelf, cut out from the client's product photograph. */
+  pack?: string;
   /** A second photograph of the crop in the field. */
   field?: string;
 };
@@ -366,6 +371,8 @@ export const varieties: Variety[] = [
   {
     "slug": "okashana",
     "name": "Okashana",
+    "pack": "pack-okashana",
+    "packaging": "2 kg",
     "crop": "pearl-millet",
     "description": "Early maturing pearl millet with light grey grain and good drought tolerance.",
     "source": "/resources/product-guide",
@@ -390,6 +397,8 @@ export const varieties: Variety[] = [
   {
     "slug": "macia",
     "name": "Macia",
+    "pack": "pack-macia",
+    "packaging": "2 kg",
     "crop": "sorghum",
     "description": "White early maturing, dwarf to semi-dwarf sorghum for drought-prone areas.",
     "source": "/resources/product-guide",
@@ -410,6 +419,16 @@ export const varieties: Variety[] = [
       }
     ],
     "field": "field-sorghum"
+  },
+  {
+    "slug": "sv4",
+    "name": "SV4",
+    "crop": "sorghum",
+    "description": "Certified sorghum seed. Ask the agronomy team for its days to maturity and full technical information.",
+    "source": "/resources/product-guide",
+    "photo": "pack-sv4",
+    "pack": "pack-sv4",
+    "packaging": "2 kg"
   },
   {
     "slug": "njiva",
@@ -436,6 +455,8 @@ export const varieties: Variety[] = [
   {
     "slug": "cbc2",
     "name": "CBC2",
+    "pack": "pack-cbc2",
+    "packaging": "2 kg and 5 kg",
     "crop": "cowpeas",
     "description": "Very early maturing cowpea variety.",
     "source": "/resources/product-guide",
@@ -480,6 +501,8 @@ export const varieties: Variety[] = [
   {
     "slug": "peredovik",
     "name": "Peredovik",
+    "pack": "pack-peredovik",
+    "packaging": "2 kg and 5 kg",
     "crop": "sunflower",
     "description": "Sunflower with nodding heads at maturity and black seeds.",
     "source": "/resources/product-guide",
@@ -511,26 +534,67 @@ export const varieties: Variety[] = [
     "photo": "field-rhodes"
   }
 ];
-export const nav = [
+/** "75 to 88 days": the published range across a crop's varieties. */
+export function cropDays(slug: string) {
+  const days = varieties.filter((v) => v.crop === slug).flatMap((v) => v.days || []);
+  if (!days.length) return null;
+  const min = Math.min(...days.map((d) => d.min)),
+    max = Math.max(...days.map((d) => d.max));
+  return min === max ? `${min}` : `${min} to ${max}`;
+}
+/** Packs the client chose to feature, in shelf order. */
+export const topSellers = ["macia", "cbc2", "peredovik", "okashana", "sv4"].map(
+  (slug) => varieties.find((v) => v.slug === slug)!,
+);
+/** Retailers named by the client. Stock changes, so every entry says to call first. */
+export const stockists: { name: string; where: string }[] = [
+  { name: "Farm & City Centre", where: "Nationwide" },
+  { name: "N. Richards Group Wholesale", where: "Nationwide" },
+  { name: "Omnia Holdings", where: "Nationwide" },
+  { name: "Farmshop", where: "Nationwide" },
+  { name: "Kurima Centre", where: "Nationwide" },
+  { name: "Farmer’s Choice", where: "Nationwide" },
+  { name: "Farmbiz", where: "Nationwide" },
+  { name: "Bhola Mega Mart", where: "Nationwide" },
+  { name: "Profeeds", where: "Nationwide" },
+  { name: "Expert Choice Agrochemicals", where: "Harare and Bulawayo" },
+];
+export const faqs = [
+  { q: "How long do your varieties take to mature?", a: "From 75 days for CBC2 cowpeas to 138 days for Dande wheat in the highveld. Each variety page starts with its published days to physiological maturity, and the season planner turns those days into dates.", href: "/#season-planner", link: "Open the season planner" },
+  { q: "Which varieties suit dry areas?", a: "CBC2 cowpeas, Okashana pearl millet, Macia sorghum, and the maize hybrids ZS265, ZD 651, ZD 621 and ZD 509 are all published with drought tolerance or for drought-prone areas. Your regional agronomist can confirm the best fit for your soil and season.", href: "/resources/product-guide", link: "Compare the varieties" },
+  { q: "Where can I buy Zadzamatura seed?", a: "Through agricultural retailers around Zimbabwe, or by contacting our team. Stock differs from branch to branch, so call before you travel.", href: "/stockists", link: "See our stockists" },
+  { q: "What pack sizes do you sell?", a: "Macia sorghum, SV4 sorghum and Okashana pearl millet come in 2 kg packs. CBC2 cowpeas and sunflower come in 2 kg and 5 kg packs. Ask the team about pack sizes for other crops and about bulk quantities.", href: "/top-sellers", link: "See the packs" },
+  { q: "Can I request a bulk quotation?", a: "Yes. Choose “Bulk orders” in the enquiry form and tell us the crop, variety, quantity, delivery place and date. Prices and availability are confirmed directly.", href: "/contact?interest=Bulk%20orders", link: "Request a quotation" },
+  { q: "Do you also sell chemicals?", a: "Yes. Tocek supplies agrochemicals alongside seed. Contact the team for the current product list, registration details and official labels.", href: "/solutions/agricultural-products", link: "Seed and chemicals" },
+  { q: "Is the published yield guaranteed?", a: "No. Yield potential shows what a variety can reach under good conditions. Rainfall, soil, fertility, pests and management all affect your result.", href: "/resources/understanding-technical-sheets", link: "How to read a technical sheet" },
+  { q: "Do you work outside Zimbabwe?", a: "Yes. Besides Zimbabwe, we are present in Mozambique, Botswana, Zambia and Rwanda. Tell us your country and what you need, and the team will take it from there.", href: "/global-presence", link: "See where we are" },
+  { q: "Where are you based?", a: "Plot K, Observatory Farm, Glenara Road, Mount Hampden, Harare.", href: mapsUrl, link: "Open in Google Maps" },
+];
+export const nav: { label: string; href: string; children?: [string, string][] }[] = [
   { label: "Home", href: "/" },
+  {
+    label: "Products",
+    href: "/seeds",
+    children: [
+      ["Browse by crop", "/seeds"],
+      ["Top selling products", "/top-sellers"],
+      ["Seed variety guide", "/resources/product-guide"],
+      ["Seed and chemicals", "/solutions/agricultural-products"],
+    ],
+  },
+  { label: "Our stockists", href: "/stockists" },
   {
     label: "About us",
     href: "/about",
     children: [
+      ["Who we are", "/about"],
       ["Our story", "/about/our-story"],
       ["Our values", "/about/our-values"],
+      ["Our field team", "/about/our-team"],
+      ["Our solutions", "/solutions"],
+      ["Careers", "/careers"],
     ],
   },
-  {
-    label: "Our solutions",
-    href: "/solutions",
-    children: [
-      ["Seed production & processing", "/solutions/seed-production"],
-      ["Agricultural products", "/solutions/agricultural-products"],
-      ["Distribution enquiries", "/distribution"],
-    ],
-  },
-  { label: "Seed portfolio", href: "/seeds" },
   {
     label: "Research",
     href: "/research",
@@ -543,19 +607,21 @@ export const nav = [
     label: "Global presence",
     href: "/global-presence",
     children: [
-      ["Our presence", "/global-presence"],
+      ["Where we are", "/global-presence"],
       ["Partnerships", "/partnerships"],
+      ["Distribution enquiries", "/distribution"],
     ],
   },
   {
-    label: "Insights",
-    href: "/insights",
+    label: "Media",
+    href: "/media",
     children: [
+      ["Photos & events", "/media"],
       ["News & updates", "/insights"],
       ["Farmer resources", "/resources"],
-      ["Seed variety guide", "/resources/product-guide"],
     ],
   },
+  { label: "FAQ", href: "/faq" },
 ];
 export const resourceItems = [
   {
@@ -603,6 +669,12 @@ export const resourceItems = [
 ];
 export const pageInfo: Record<string, { title: string; description: string }> =
   {
+    "/top-sellers": { title: "Top selling products", description: "Zadzamatura seed packs: Macia and SV4 sorghum, CBC2 cowpeas, sunflower and Okashana pearl millet." },
+    "/stockists": { title: "Our stockists", description: "Where to buy Zadzamatura seed in Zimbabwe, with map links to find a branch near you." },
+    "/about/our-team": { title: "Our field team", description: "Zadzamatura sales agronomists in eight regions of Zimbabwe, with direct phone numbers." },
+    "/careers": { title: "Careers", description: "Work with Zadzamatura in agronomy, seed production, processing and research." },
+    "/media": { title: "Media", description: "Photographs from Zadzamatura fields and events." },
+    "/faq": { title: "Frequently asked questions", description: "Answers on maturity, dry-area varieties, pack sizes, stockists and bulk orders." },
     "/resources/product-guide": { title: "Seed variety guide", description: "Explore Zadzamatura varieties, published maturity information and direct regional agronomy contacts." },
     "/about": {
       title: "About Zadzamatura",
@@ -645,7 +717,7 @@ export const pageInfo: Record<string, { title: string; description: string }> =
     },
     "/global-presence": {
       title: "Global presence",
-      description: "Rooted in Zimbabwe. Building relationships beyond borders.",
+      description: "Zimbabwe, Mozambique, Botswana, Zambia and Rwanda.",
     },
     "/partnerships": {
       title: "Partnerships",

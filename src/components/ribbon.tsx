@@ -3,47 +3,12 @@ import { useEffect, useRef } from "react";
 import { varieties } from "@/lib/content";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const edge = (bend: number) =>
-  `M0,64 C360,${116 + bend} 1080,${12 + bend} 1440,64 V130 H0 Z`;
 
-/**
- * A section edge drawn with the sweep of the Zadzamatura ribbon. It flexes with
- * scroll speed and settles back, so the page feels like one moving surface.
- * `fill` is the colour of the neighbouring section.
- */
+/** A still section edge with the sweep of the Zadzamatura ribbon. `fill` is the colour of the neighbouring section. */
 export function Curve({ fill, at = "bottom", mirror = false }: { fill: string; at?: "top" | "bottom"; mirror?: boolean }) {
-  const path = useRef<SVGPathElement>(null);
-  useEffect(() => {
-    const el = path.current;
-    if (!el || still()) return;
-    let frame = 0, last = scrollY, value = 0, speed = 0, visible = false;
-    const tick = () => {
-      const delta = Math.max(-90, Math.min(90, scrollY - last));
-      last = scrollY;
-      const target = Math.max(-46, Math.min(46, delta * (at === "top" ? 0.9 : -0.9)));
-      speed = (speed + (target - value) * 0.09) * 0.82;
-      value += speed;
-      el.setAttribute("d", edge(value));
-      frame = visible && (Math.abs(speed) > 0.02 || Math.abs(value) > 0.05 || delta) ? requestAnimationFrame(tick) : 0;
-    };
-    const wake = () => {
-      if (visible && !frame) frame = requestAnimationFrame(tick);
-    };
-    const watch = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      last = scrollY;
-    }, { rootMargin: "80px" });
-    watch.observe(el.ownerSVGElement!);
-    addEventListener("scroll", wake, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      watch.disconnect();
-      removeEventListener("scroll", wake);
-    };
-  }, [at]);
   return (
     <svg className={`curve curve-${at} ${mirror ? "is-mirrored" : ""}`} viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path ref={path} d={edge(0)} fill={fill} />
+      <path d="M0,64 C360,116 1080,12 1440,64 V130 H0 Z" fill={fill} />
     </svg>
   );
 }

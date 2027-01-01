@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { Manrope, DM_Serif_Display } from "next/font/google";
 import { Navigation, Footer } from "@/components/navigation";
 import { ScrollEffects } from "@/components/experience";
-import { company, siteUrl } from "@/lib/content";
+import { company, mapsUrl, siteUrl } from "@/lib/content";
 import "./globals.css";
 import "./organic.css";
+import "./theme.css";
+import "./edition.css";
+import { themeScript } from "@/components/theme-script";
 const sans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -20,7 +23,7 @@ const serif = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Zadzamatura | Growing Possibilities. Beyond Borders.",
+    default: "Zadzamatura | The Winning Seed and Chemicals",
     template: "%s | Zadzamatura",
   },
   description: company.description,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
         url: "/images/share.jpg",
         width: 1200,
         height: 630,
-        alt: "Zadzamatura. Growing possibilities. Beyond borders.",
+        alt: "Zadzamatura, the winning seed and chemicals. Tocek Seeds.",
       },
     ],
   },
@@ -49,9 +52,11 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${sans.variable} ${serif.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -69,7 +74,9 @@ export default function RootLayout({
               legalName: company.legalName,
               url: siteUrl,
               description: company.description,
+              slogan: company.tagline,
               telephone: company.phone,
+              hasMap: mapsUrl,
               address: {
                 "@type": "PostalAddress",
                 streetAddress:

@@ -1,5 +1,7 @@
 # Living field edition, 30 December 2026
 
+Superseded in part by `CLIENT-CORRECTIONS-2027-01.md`: the moving hero and flexing edges were removed at the client's request.
+
 ## What changed
 
 - Hero headline follows the client's wording, "A seed company built around farmers." The former headline is now the supporting line.

@@ -18,6 +18,30 @@
       "type": "operating",
       "location": "Mount Hampden, Harare",
       "approved": true
+    },
+    {
+      "country": "Mozambique",
+      "type": "market",
+      "location": "",
+      "approved": true
+    },
+    {
+      "country": "Botswana",
+      "type": "market",
+      "location": "",
+      "approved": true
+    },
+    {
+      "country": "Zambia",
+      "type": "market",
+      "location": "",
+      "approved": true
+    },
+    {
+      "country": "Rwanda",
+      "type": "market",
+      "location": "",
+      "approved": true
     }
   ],
   "milestones": [
@@ -32,7 +56,8 @@
   "approvals": {
     "brandHierarchy": "User confirmed Zadzamatura primary, Tocek Investments as corporate name, 19 October 2026",
     "contacts": "Sales contact from client-supplied brochure, December 2026. Directors withheld per Ayanda.",
-    "international": "No current country list supplied; historical Zambia and target markets withheld",
+    "international": "Country list supplied by Ayanda in her website corrections, 1 January 2027: Mozambique, Botswana, Zambia, Rwanda",
     "leadership": "Withheld pending explicit approval"
-  }
+  },
+  "tagline": "The Winning Seed and Chemicals"
 }
